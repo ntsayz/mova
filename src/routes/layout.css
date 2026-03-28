@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+
+:root {
+	--app-bg: #d5e0df;
+	--app-text: #102033;
+	--app-font:
+		'Suisse Intl', 'Avenir Next', 'Segoe UI', 'Helvetica Neue', 'Arial Nova', sans-serif;
+}
+
+html,
+body {
+	min-height: 100%;
+	background: var(--app-bg);
+	color: var(--app-text);
+	font-family: var(--app-font);
+}
+
+body {
+	margin: 0;
+	overflow: hidden;
+	text-rendering: optimizeLegibility;
+}
+
+#svelte {
+	min-height: 100dvh;
+}
