@@ -17,7 +17,9 @@
 		Segment,
 		SegmentGeometryMap,
 		Stop,
-		Urgency
+		Urgency,
+		CongestionZone,
+		LiveVehicle
 	} from '$lib/types';
 	import type {
 		CircleMarker,
@@ -51,6 +53,8 @@
 		segments: Segment[];
 		stops: Stop[];
 		incidents: Incident[];
+		congestionZones?: CongestionZone[];
+		vehicles?: LiveVehicle[];
 		selectedId?: string | null;
 	}
 
@@ -61,6 +65,8 @@
 		segments,
 		stops,
 		incidents,
+		congestionZones = [],
+		vehicles = [],
 		selectedId = $bindable<string | null>(null)
 	}: Props = $props();
 
@@ -73,17 +79,28 @@
 	let leafletModule: typeof import('leaflet') | null = null;
 	let routeLayer = $state<LayerGroup | null>(null);
 	let signalLayer = $state<LayerGroup | null>(null);
+	let congestionLayer = $state<LayerGroup | null>(null);
+	let vehicleLayer = $state<LayerGroup | null>(null);
+
 	let routeBaseRenderer = $state<Renderer | null>(null);
 	let routeMainRenderer = $state<Renderer | null>(null);
 	let signalRenderer = $state<Renderer | null>(null);
+	let congestionRenderer = $state<Renderer | null>(null);
+	let vehicleRenderer = $state<Renderer | null>(null);
 
 	let routeEntries = new Map<string, RouteLayerEntry>();
 	let stopEntries = new Map<string, StopLayerEntry>();
 	let incidentEntries = new Map<string, IncidentLayerEntry>();
+	
+	let zoneMarkers: CircleMarker[] = [];
+	let vehicleMarkers: CircleMarker[] = [];
+
 	let lastRouteKey = '';
 	let lastSignalKey = '';
 	let lastSelectionKey = '';
 	let lastViewKey = '';
+	let lastZoneKey = '';
+	let lastVehicleKey = '';
 
 	const urgencyColors = {
 		low: '#1d7a72',
@@ -139,6 +156,8 @@
 
 			routeLayer = L.layerGroup().addTo(map);
 			signalLayer = L.layerGroup().addTo(map);
+			congestionLayer = L.layerGroup().addTo(map);
+			vehicleLayer = L.layerGroup().addTo(map);
 
 			map.on('click', () => {
 				selectedId = null;
@@ -170,13 +189,19 @@
 			routeEntries.clear();
 			stopEntries.clear();
 			incidentEntries.clear();
+			zoneMarkers = [];
+			vehicleMarkers = [];
 			map?.remove();
 			map = null;
 			routeLayer = null;
 			signalLayer = null;
+			congestionLayer = null;
+			vehicleLayer = null;
 			routeBaseRenderer = null;
 			routeMainRenderer = null;
 			signalRenderer = null;
+			congestionRenderer = null;
+			vehicleRenderer = null;
 		};
 	});
 
@@ -191,6 +216,16 @@
 	});
 
 	$effect(() => {
+		if (!map || !leafletModule || !congestionLayer) return;
+		syncCongestionLayers();
+	});
+
+	$effect(() => {
+		if (!map || !leafletModule || !vehicleLayer) return;
+		syncVehicleLayers();
+	});
+
+	$effect(() => {
 		if (!map || !leafletModule) return;
 		syncSelectionState();
 	});
@@ -201,6 +236,9 @@
 	});
 
 	function createPanes(L: typeof import('leaflet'), targetMap: LeafletMap) {
+		targetMap.createPane('congestion-layer');
+		targetMap.getPane('congestion-layer')!.style.zIndex = '405';
+
 		targetMap.createPane('route-base');
 		targetMap.getPane('route-base')!.style.zIndex = '410';
 
@@ -210,9 +248,14 @@
 		targetMap.createPane('signal-layer');
 		targetMap.getPane('signal-layer')!.style.zIndex = '430';
 
+		targetMap.createPane('vehicle-layer');
+		targetMap.getPane('vehicle-layer')!.style.zIndex = '450';
+
+		congestionRenderer = L.canvas({ pane: 'congestion-layer' }).addTo(targetMap);
 		routeBaseRenderer = L.canvas({ pane: 'route-base' }).addTo(targetMap);
 		routeMainRenderer = L.canvas({ pane: 'route-main' }).addTo(targetMap);
 		signalRenderer = L.canvas({ pane: 'signal-layer' }).addTo(targetMap);
+		vehicleRenderer = L.canvas({ pane: 'vehicle-layer' }).addTo(targetMap);
 	}
 
 	function syncRouteLayers() {
@@ -264,6 +307,57 @@
 
 		lastSelectionKey = '';
 		syncSelectionState();
+	}
+
+	function syncCongestionLayers() {
+		if (!leafletModule || !congestionLayer) return;
+
+		const zoneKey = congestionZones.map((z) => `${z.id}:${z.radius}:${z.intensity}`).join('|');
+		if (zoneKey === lastZoneKey) return;
+		lastZoneKey = zoneKey;
+
+		congestionLayer.clearLayers();
+		zoneMarkers = [];
+
+		for (const zone of congestionZones) {
+			const color = zone.intensity === 'heavy' ? '#d76442' : '#d79d2f';
+			const circle = leafletModule.circle(zone.coordinates, {
+				pane: 'congestion-layer',
+				renderer: congestionRenderer ?? undefined,
+				radius: zone.radius,
+				color: color,
+				fillColor: color,
+				fillOpacity: 0.3,
+				weight: 1,
+				opacity: 0.5
+			}).addTo(congestionLayer);
+			zoneMarkers.push(circle);
+		}
+	}
+
+	function syncVehicleLayers() {
+		if (!leafletModule || !vehicleLayer) return;
+
+		const vehicleKey = vehicles.map((v) => `${v.id}:${v.coordinates[0]},${v.coordinates[1]}`).join('|');
+		if (vehicleKey === lastVehicleKey) return;
+		lastVehicleKey = vehicleKey;
+
+		vehicleLayer.clearLayers();
+		vehicleMarkers = [];
+
+		for (const vehicle of vehicles) {
+			const marker = leafletModule.circleMarker(vehicle.coordinates, {
+				pane: 'vehicle-layer',
+				renderer: vehicleRenderer ?? undefined,
+				radius: 5,
+				color: '#ffffff',
+				weight: 2,
+				fillColor: '#1d7a72',
+				fillOpacity: 1,
+				opacity: 1
+			}).addTo(vehicleLayer);
+			vehicleMarkers.push(marker);
+		}
 	}
 
 	function syncSelectionState() {

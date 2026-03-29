@@ -55,19 +55,19 @@
 	);
 	const capabilityCards = [
 		{
-			title: 'Live corridor state',
+			title: 'Estado do corredor ao vivo',
 			description:
-				'Combine route geometry, traffic pressure, and active probes into a single operating layer.'
+				'Combina geometria de rota, pressão de tráfego e sondas ativas numa única camada.'
 		},
 		{
-			title: 'Dynamic stop discovery',
+			title: 'Descoberta dinâmica de paragens',
 			description:
-				'Track confirmed, emergent, and interchange stops as boarding behavior shifts over time.'
+				'Segue paragens confirmadas, emergentes e transbordos consoante o comportamento real.'
 		},
 		{
-			title: 'Incident intake',
+			title: 'Gestão de incidentes',
 			description:
-				'Blend crowd reports and operator verification to escalate disruptions faster.'
+				'Mistura alertas da comunidade e verificação operacional para escalar bloqueios rapidamente.'
 		}
 	];
 
@@ -80,7 +80,7 @@
 <div class="overlay-shell">
 	<div class="overview-stack">
 		<section class="card hero-card">
-			<p class="eyebrow">Centralized Mobility Data Aggregator</p>
+			<p class="eyebrow">Agregador Centralizado de Mobilidade</p>
 			<h1>{platformModel.name}</h1>
 			<p class="lede">{platformModel.strapline}</p>
 			<p class="summary">{platformModel.summary}</p>
@@ -88,19 +88,19 @@
 			<div class="stat-grid">
 				<article>
 					<span>{snapshot.corridorCount}</span>
-					<p>Tracked corridors</p>
+					<p>Corredores ativos</p>
 				</article>
 				<article>
 					<span>{snapshot.mappedStopCount}</span>
-					<p>Mapped stop nodes</p>
+					<p>Paragens mapeadas</p>
 				</article>
 				<article>
 					<span>{snapshot.liveVehicleCount}</span>
-					<p>Live vehicle probes</p>
+					<p>Sondas detetadas</p>
 				</article>
 				<article>
 					<span>{snapshot.activeIncidentCount}</span>
-					<p>Active incidents</p>
+					<p>Alertas críticos</p>
 				</article>
 			</div>
 		</section>
@@ -108,10 +108,10 @@
 		<section class="card capability-card">
 			<div class="section-header">
 				<div>
-					<p class="eyebrow">Product Surface</p>
-					<h2>What this interface needs to communicate</h2>
+					<p class="eyebrow">Superfície de Produto</p>
+					<h2>O que esta interface comunica</h2>
 				</div>
-				<span class="badge">Screenshot ready</span>
+				<span class="badge">Demonstração</span>
 			</div>
 
 			<div class="capability-grid">
@@ -127,10 +127,10 @@
 		<section class="card source-card">
 			<div class="section-header">
 				<div>
-					<p class="eyebrow">Signal Model</p>
-					<h2>How the platform gets smarter</h2>
+					<p class="eyebrow">Modelo de Sinal</p>
+					<h2>Como a plataforma aprende</h2>
 				</div>
-				<span class="badge">{snapshot.averageConfidence}% avg confidence</span>
+				<span class="badge">{snapshot.averageConfidence}% confiança média</span>
 			</div>
 
 			<div class="source-list">
@@ -157,7 +157,7 @@
 		<section class="card route-list-card">
 			<div class="section-header">
 				<div>
-					<p class="eyebrow">Corridor Queue</p>
+					<p class="eyebrow">Fila de Corredores</p>
 					<h2>Prioritized route state</h2>
 				</div>
 				<button type="button" class="ghost-button" onclick={() => (selectedId = null)}>
@@ -366,8 +366,7 @@
 		border: 1px solid rgba(17, 34, 52, 0.1);
 		border-radius: 28px;
 		box-shadow: 0 22px 60px rgba(19, 32, 43, 0.16);
-		background: rgba(247, 242, 234, 0.88);
-		backdrop-filter: blur(16px);
+		background: rgba(247, 242, 234, 0.96);
 		padding: 20px;
 		animation: card-enter 360ms ease both;
 	}

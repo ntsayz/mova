@@ -58,6 +58,20 @@ export interface Incident {
 	segmentIds: string[];
 }
 
+export interface CongestionZone {
+	id: string;
+	coordinates: [number, number];
+	radius: number; // Radius in meters
+	intensity: 'heavy' | 'moderate';
+}
+
+export interface LiveVehicle {
+	id: string;
+	coordinates: [number, number];
+	segmentId: string;
+	heading?: number;
+}
+
 export interface SourceChannel {
 	id: SignalSource;
 	label: string;

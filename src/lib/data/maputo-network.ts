@@ -15,68 +15,68 @@ import type {
 const clamp = (value: number, min = 0, max = 100) => Math.min(max, Math.max(min, value));
 
 export const MAPUTO_PLATFORM_MODEL: PlatformModel = {
-	name: 'Maputo Mobility Intelligence',
-	strapline: 'A shared operating picture for chapas, city teams, and logistics operators.',
+	name: 'Inteligência de Mobilidade Maputo',
+	strapline: 'Uma imagem operacional partilhada para chapas, equipas municipais e operadores logísticos.',
 	summary:
-		'A centralized mobility layer that combines automated probes, crowd reports, and operator verification to trace corridors, emergent stops, and incidents across Maputo in near real time.',
+		'Uma camada de mobilidade centralizada que combina detetores automáticos, relatórios da comunidade e verificação operacional para rastrear corredores, paragens emergentes e incidentes por Maputo, quase em tempo real.',
 	sourceChannels: [
 		{
 			id: 'automated',
-			label: 'Automated probes',
+			label: 'Sondas Automáticas',
 			description:
-				'Driver phones, fleet trackers, and municipal AVL feeds contribute continuous location pings.'
+				'Telemóveis de motoristas, rastreadores de frota e feeds municipais contribuem com pings contínuos de localização.'
 		},
 		{
 			id: 'crowdsourced',
-			label: 'Crowd validation',
+			label: 'Validação da Comunidade',
 			description:
-				'Drivers, passengers, and dispatchers confirm emergent stops, delays, and curbside shifts.'
+				'Motoristas, passageiros e controladores confirmam paragens emergentes, atrasos e alterações na via.'
 		},
 		{
 			id: 'operator',
-			label: 'Operational verification',
+			label: 'Verificação Operacional',
 			description:
-				'Partner operators and city control rooms validate high-impact incidents before escalation.'
+				'Operadores parceiros e salas de controlo da cidade validam incidentes de alto impacto antes do alerta geral.'
 		}
 	],
 	priorities: [
 		{
 			audience: 'b2g',
-			title: 'Start with municipal coordination',
+			title: 'Apoio à Coordenação Municipal',
 			description:
-				'Give city teams a reliable view of chapa flows, informal stops, and disruption clusters so they can plan service interventions and public operations.'
+				'Fornecer às equipas da cidade uma vista fiável dos fluxos de chapas, paragens informais e aglomerados de interrupções para o planeamento de intervenções e operações públicas.'
 		},
 		{
 			audience: 'b2b',
-			title: 'Expand into operational optimization',
+			title: 'Expansão de Otimização Operacional',
 			description:
-				'Package the same corridor intelligence for logistics fleets, waste collection planners, and third parties that need better timing and routing.'
+				'Apresentar a mesma inteligência dos corredores para frotas logísticas, planeadores de recolha de lixo e terceiros que dependem de previsões precisas de encaminhamento e tempo.'
 		}
 	],
 	useCases: [
 		{
 			id: 'waste-collection',
-			title: 'Waste collection routing',
+			title: 'Rota para recolha de resíduos',
 			description:
-				'Schedule collection windows around corridor saturation and informal boarding peaks.'
+				'Agrupar janelas de recolha conforme a saturação dos corredores e o fluxo de embarque informal.'
 		},
 		{
 			id: 'city-planning',
-			title: 'City planning inputs',
+			title: 'Apoio de Planeamento Urbano',
 			description:
-				'Identify repeat stop drift and underserved connectors before committing infrastructure upgrades.'
+				'Identificar derivas frequentes de paragens e ligações com baixo serviço antes de avançar com melhoramentos na infraestrutura.'
 		},
 		{
 			id: 'incident-response',
-			title: 'Urgency response',
+			title: 'Resposta Expresso de Emergência',
 			description:
-				'Detect chokepoints early enough to redirect ambulances, police, or field crews.'
+				'Detetar pontos de estrangulamento rapidamente e redirecionar ambulâncias, policias ou equipas operacionais no terreno.'
 		},
 		{
 			id: 'fleet-eta',
-			title: 'Fleet and dispatch ETAs',
+			title: 'Previsão Prazos e Previsões (ETAs)',
 			description:
-				'Expose corridor pressure to logistics and transport operators that need more realistic routing decisions.'
+				'Publicar a pressão de corredores para as equipas logísticas e operadores de transporte formularem planos de rotas mais favoráveis.'
 		}
 	]
 };
