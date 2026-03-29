@@ -1,10 +1,10 @@
 @import 'tailwindcss';
 
 :root {
-	--app-bg: #d5e0df;
+	--app-bg: #ece6dd;
 	--app-text: #102033;
 	--app-font:
-		'Suisse Intl', 'Avenir Next', 'Segoe UI', 'Helvetica Neue', 'Arial Nova', sans-serif;
+		'Suisse Intl', 'Avenir Next', 'Segoe UI', 'Helvetica Neue', sans-serif;
 }
 
 html,
@@ -19,6 +19,7 @@ body {
 	margin: 0;
 	overflow: hidden;
 	text-rendering: optimizeLegibility;
+	font-feature-settings: 'liga' 1, 'kern' 1;
 }
 
 #svelte {
