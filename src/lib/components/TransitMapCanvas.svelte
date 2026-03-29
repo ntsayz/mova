@@ -4,22 +4,24 @@
 	import 'leaflet/dist/leaflet.css';
 	import {
 		getConfidenceLabel,
+		getCorridorDetailLabel,
+		getCorridorStateLabel,
+		getCorridorUrgency,
 		getIncidentSeverityLabel,
-		getIncidentsForSegment,
-		getRouteDetailLabel,
-		getRouteStateLabel,
-		getRouteUrgency,
 		getSignalSourceLabel,
-		getStopStatusLabel
+		getStopStatusLabel,
+		getVisibleCorridors,
+		getVisibleIncidents,
+		getVisibleStops
 	} from '$lib/data/maputo-network';
 	import type {
+		Audience,
 		Incident,
-		Segment,
+		MobilityCorridor,
+		MovaMockData,
 		SegmentGeometryMap,
 		Stop,
-		Urgency,
-		CongestionZone,
-		LiveVehicle
+		Urgency
 	} from '$lib/types';
 	import type {
 		CircleMarker,
@@ -49,29 +51,26 @@
 	};
 
 	interface Props {
+		data: MovaMockData;
 		routeGeometries: SegmentGeometryMap;
-		segments: Segment[];
-		stops: Stop[];
-		incidents: Incident[];
-		congestionZones?: CongestionZone[];
-		vehicles?: LiveVehicle[];
+		selectedAudience?: Audience;
 		selectedId?: string | null;
 	}
 
 	const mapCenter: [number, number] = [-25.955, 32.59];
 
 	let {
+		data,
 		routeGeometries,
-		segments,
-		stops,
-		incidents,
-		congestionZones = [],
-		vehicles = [],
+		selectedAudience = $bindable<Audience>('b2c'),
 		selectedId = $bindable<string | null>(null)
 	}: Props = $props();
 
-	const selectedSegment = $derived.by(() =>
-		selectedId ? segments.find((segment) => segment.id === selectedId) ?? null : null
+	const corridors = $derived.by(() => getVisibleCorridors(data, selectedAudience));
+	const stops = $derived.by(() => getVisibleStops(data, selectedAudience));
+	const incidents = $derived.by(() => getVisibleIncidents(data, selectedAudience));
+	const selectedCorridor = $derived.by(() =>
+		selectedId ? corridors.find((corridor) => corridor.id === selectedId) ?? null : null
 	);
 
 	let mapElement = $state<HTMLDivElement | null>(null);
@@ -79,28 +78,17 @@
 	let leafletModule: typeof import('leaflet') | null = null;
 	let routeLayer = $state<LayerGroup | null>(null);
 	let signalLayer = $state<LayerGroup | null>(null);
-	let congestionLayer = $state<LayerGroup | null>(null);
-	let vehicleLayer = $state<LayerGroup | null>(null);
-
 	let routeBaseRenderer = $state<Renderer | null>(null);
 	let routeMainRenderer = $state<Renderer | null>(null);
 	let signalRenderer = $state<Renderer | null>(null);
-	let congestionRenderer = $state<Renderer | null>(null);
-	let vehicleRenderer = $state<Renderer | null>(null);
 
 	let routeEntries = new Map<string, RouteLayerEntry>();
 	let stopEntries = new Map<string, StopLayerEntry>();
 	let incidentEntries = new Map<string, IncidentLayerEntry>();
-	
-	let zoneMarkers: CircleMarker[] = [];
-	let vehicleMarkers: CircleMarker[] = [];
-
 	let lastRouteKey = '';
 	let lastSignalKey = '';
 	let lastSelectionKey = '';
 	let lastViewKey = '';
-	let lastZoneKey = '';
-	let lastVehicleKey = '';
 
 	const urgencyColors = {
 		low: '#1d7a72',
@@ -156,8 +144,6 @@
 
 			routeLayer = L.layerGroup().addTo(map);
 			signalLayer = L.layerGroup().addTo(map);
-			congestionLayer = L.layerGroup().addTo(map);
-			vehicleLayer = L.layerGroup().addTo(map);
 
 			map.on('click', () => {
 				selectedId = null;
@@ -189,19 +175,13 @@
 			routeEntries.clear();
 			stopEntries.clear();
 			incidentEntries.clear();
-			zoneMarkers = [];
-			vehicleMarkers = [];
 			map?.remove();
 			map = null;
 			routeLayer = null;
 			signalLayer = null;
-			congestionLayer = null;
-			vehicleLayer = null;
 			routeBaseRenderer = null;
 			routeMainRenderer = null;
 			signalRenderer = null;
-			congestionRenderer = null;
-			vehicleRenderer = null;
 		};
 	});
 
@@ -216,16 +196,6 @@
 	});
 
 	$effect(() => {
-		if (!map || !leafletModule || !congestionLayer) return;
-		syncCongestionLayers();
-	});
-
-	$effect(() => {
-		if (!map || !leafletModule || !vehicleLayer) return;
-		syncVehicleLayers();
-	});
-
-	$effect(() => {
 		if (!map || !leafletModule) return;
 		syncSelectionState();
 	});
@@ -236,9 +206,6 @@
 	});
 
 	function createPanes(L: typeof import('leaflet'), targetMap: LeafletMap) {
-		targetMap.createPane('congestion-layer');
-		targetMap.getPane('congestion-layer')!.style.zIndex = '405';
-
 		targetMap.createPane('route-base');
 		targetMap.getPane('route-base')!.style.zIndex = '410';
 
@@ -248,21 +215,18 @@
 		targetMap.createPane('signal-layer');
 		targetMap.getPane('signal-layer')!.style.zIndex = '430';
 
-		targetMap.createPane('vehicle-layer');
-		targetMap.getPane('vehicle-layer')!.style.zIndex = '450';
-
-		congestionRenderer = L.canvas({ pane: 'congestion-layer' }).addTo(targetMap);
 		routeBaseRenderer = L.canvas({ pane: 'route-base' }).addTo(targetMap);
 		routeMainRenderer = L.canvas({ pane: 'route-main' }).addTo(targetMap);
 		signalRenderer = L.canvas({ pane: 'signal-layer' }).addTo(targetMap);
-		vehicleRenderer = L.canvas({ pane: 'vehicle-layer' }).addTo(targetMap);
 	}
 
 	function syncRouteLayers() {
 		if (!leafletModule || !routeLayer) return;
 
-		const routeKey = segments
-			.map((segment) => `${segment.id}:${getSegmentGeometry(segment).length}:${getRouteUrgency(segment)}`)
+		const routeKey = corridors
+			.map((corridor) => {
+				return `${corridor.id}:${getCorridorGeometry(corridor).length}:${getCorridorUrgency(corridor, data)}`;
+			})
 			.join('|');
 
 		if (routeKey === lastRouteKey) return;
@@ -271,12 +235,12 @@
 		routeLayer.clearLayers();
 		routeEntries = new Map<string, RouteLayerEntry>();
 
-		for (const segment of segments) {
-			const points = getSegmentGeometry(segment);
+		for (const corridor of corridors) {
+			const points = getCorridorGeometry(corridor);
 
 			if (points.length < 2) continue;
 
-			routeEntries.set(segment.id, createRouteLayerEntry(segment, points));
+			routeEntries.set(corridor.id, createRouteLayerEntry(corridor, points));
 		}
 
 		lastSelectionKey = '';
@@ -309,65 +273,14 @@
 		syncSelectionState();
 	}
 
-	function syncCongestionLayers() {
-		if (!leafletModule || !congestionLayer) return;
-
-		const zoneKey = congestionZones.map((z) => `${z.id}:${z.radius}:${z.intensity}`).join('|');
-		if (zoneKey === lastZoneKey) return;
-		lastZoneKey = zoneKey;
-
-		congestionLayer.clearLayers();
-		zoneMarkers = [];
-
-		for (const zone of congestionZones) {
-			const color = zone.intensity === 'heavy' ? '#d76442' : '#d79d2f';
-			const circle = leafletModule.circle(zone.coordinates, {
-				pane: 'congestion-layer',
-				renderer: congestionRenderer ?? undefined,
-				radius: zone.radius,
-				color: color,
-				fillColor: color,
-				fillOpacity: 0.3,
-				weight: 1,
-				opacity: 0.5
-			}).addTo(congestionLayer);
-			zoneMarkers.push(circle);
-		}
-	}
-
-	function syncVehicleLayers() {
-		if (!leafletModule || !vehicleLayer) return;
-
-		const vehicleKey = vehicles.map((v) => `${v.id}:${v.coordinates[0]},${v.coordinates[1]}`).join('|');
-		if (vehicleKey === lastVehicleKey) return;
-		lastVehicleKey = vehicleKey;
-
-		vehicleLayer.clearLayers();
-		vehicleMarkers = [];
-
-		for (const vehicle of vehicles) {
-			const marker = leafletModule.circleMarker(vehicle.coordinates, {
-				pane: 'vehicle-layer',
-				renderer: vehicleRenderer ?? undefined,
-				radius: 5,
-				color: '#ffffff',
-				weight: 2,
-				fillColor: '#1d7a72',
-				fillOpacity: 1,
-				opacity: 1
-			}).addTo(vehicleLayer);
-			vehicleMarkers.push(marker);
-		}
-	}
-
 	function syncSelectionState() {
 		const selectionKey = selectedId ?? '';
 
 		if (selectionKey === lastSelectionKey) return;
 		lastSelectionKey = selectionKey;
 
-		for (const segmentId of routeEntries.keys()) {
-			applyRouteStyle(segmentId);
+		for (const corridorId of routeEntries.keys()) {
+			applyRouteStyle(corridorId);
 		}
 
 		for (const stopId of stopEntries.keys()) {
@@ -382,9 +295,9 @@
 	function syncMapView() {
 		if (!map || !leafletModule) return;
 
-		const targetSegments = selectedSegment ? [selectedSegment] : segments;
-		const points = targetSegments.flatMap((segment) => getSegmentGeometry(segment));
-		const viewKey = `${selectedSegment?.id ?? 'all'}:${targetSegments.map((segment) => segment.id).join(',')}`;
+		const targetCorridors = selectedCorridor ? [selectedCorridor] : corridors;
+		const points = targetCorridors.flatMap((corridor) => getCorridorGeometry(corridor));
+		const viewKey = `${selectedCorridor?.id ?? 'all'}:${targetCorridors.map((corridor) => corridor.id).join(',')}`;
 
 		if (viewKey === lastViewKey || points.length < 2) return;
 
@@ -394,7 +307,7 @@
 		map.fitBounds(leafletModule.latLngBounds(points), {
 			animate: !isInitialView,
 			duration: 0.45,
-			maxZoom: selectedSegment ? 14.6 : 13,
+			maxZoom: selectedCorridor ? 14.6 : 13,
 			...getViewPadding()
 		});
 	}
@@ -429,13 +342,16 @@
 		};
 	}
 
-	function createRouteLayerEntry(segment: Segment, points: LatLngExpression[]): RouteLayerEntry {
+	function createRouteLayerEntry(
+		corridor: MobilityCorridor,
+		points: LatLngExpression[]
+	): RouteLayerEntry {
 		if (!routeLayer || !leafletModule) {
-			throw new Error('Route layers must be initialized before rendering routes.');
+			throw new Error('Route layers must be initialized before rendering corridors.');
 		}
 
-		const urgency = getRouteUrgency(segment);
-		const isSelected = selectedId === segment.id;
+		const urgency = getCorridorUrgency(corridor, data);
+		const isSelected = selectedId === corridor.id;
 		const weight = getWeight(urgency, isSelected);
 
 		const base = leafletModule
@@ -458,7 +374,7 @@
 			})
 			.addTo(routeLayer);
 
-		main.bindTooltip(buildRouteTooltip(segment), {
+		main.bindTooltip(buildRouteTooltip(corridor), {
 			className: 'route-map-tooltip',
 			direction: 'top',
 			opacity: 1,
@@ -467,16 +383,16 @@
 		} satisfies TooltipOptions);
 
 		main.on('mouseover', () => {
-			applyRouteHoverStyle(segment.id);
+			applyRouteHoverStyle(corridor.id);
 		});
 
 		main.on('mouseout', () => {
-			applyRouteStyle(segment.id);
+			applyRouteStyle(corridor.id);
 		});
 
 		main.on('click', (event: LeafletMouseEvent) => {
 			event.originalEvent.stopPropagation();
-			selectedId = segment.id;
+			selectedId = corridor.id;
 		});
 
 		return { base, main };
@@ -510,7 +426,7 @@
 
 		marker.on('click', (event: LeafletMouseEvent) => {
 			event.originalEvent.stopPropagation();
-			selectedId = stop.segmentIds[0] ?? null;
+			selectedId = stop.corridorIds[0] ?? null;
 		});
 
 		return { marker, stop };
@@ -544,20 +460,20 @@
 
 		marker.on('click', (event: LeafletMouseEvent) => {
 			event.originalEvent.stopPropagation();
-			selectedId = incident.segmentIds[0] ?? null;
+			selectedId = incident.corridorIds[0] ?? null;
 		});
 
 		return { marker, incident };
 	}
 
-	function applyRouteStyle(segmentId: string) {
-		const entry = routeEntries.get(segmentId);
-		const segment = segments.find((item) => item.id === segmentId);
+	function applyRouteStyle(corridorId: string) {
+		const entry = routeEntries.get(corridorId);
+		const corridor = corridors.find((item) => item.id === corridorId);
 
-		if (!entry || !segment) return;
+		if (!entry || !corridor) return;
 
-		const urgency = getRouteUrgency(segment);
-		const isSelected = selectedId === segmentId;
+		const urgency = getCorridorUrgency(corridor, data);
+		const isSelected = selectedId === corridorId;
 		const weight = getWeight(urgency, isSelected);
 
 		entry.base.setStyle({
@@ -575,14 +491,14 @@
 		}
 	}
 
-	function applyRouteHoverStyle(segmentId: string) {
-		const entry = routeEntries.get(segmentId);
-		const segment = segments.find((item) => item.id === segmentId);
+	function applyRouteHoverStyle(corridorId: string) {
+		const entry = routeEntries.get(corridorId);
+		const corridor = corridors.find((item) => item.id === corridorId);
 
-		if (!entry || !segment) return;
+		if (!entry || !corridor) return;
 
-		const urgency = getRouteUrgency(segment);
-		const isSelected = selectedId === segmentId;
+		const urgency = getCorridorUrgency(corridor, data);
+		const isSelected = selectedId === corridorId;
 		const weight = getWeight(urgency, isSelected);
 
 		entry.main.setStyle({
@@ -596,7 +512,7 @@
 		const entry = stopEntries.get(stopId);
 		if (!entry) return;
 
-		const isLinked = !selectedId || entry.stop.segmentIds.includes(selectedId);
+		const isLinked = !selectedId || entry.stop.corridorIds.includes(selectedId);
 		const radius = isLinked
 			? entry.stop.status === 'interchange'
 				? 7
@@ -623,7 +539,7 @@
 		const entry = incidentEntries.get(incidentId);
 		if (!entry) return;
 
-		const isLinked = !selectedId || entry.incident.segmentIds.includes(selectedId);
+		const isLinked = !selectedId || entry.incident.corridorIds.includes(selectedId);
 		entry.marker.setRadius(isLinked ? 6.8 : 5);
 		entry.marker.setStyle({
 			color: '#fff1ed',
@@ -655,43 +571,53 @@
 		};
 	}
 
-	function buildRouteTooltip(segment: Segment) {
+	function buildRouteTooltip(corridor: MobilityCorridor) {
 		return `
 			<div class="route-tooltip-shell">
-				<div class="route-tooltip-kicker">${segment.serviceProfile}</div>
-				<div class="route-tooltip-name">${segment.name}</div>
-				<div class="route-tooltip-zone">${segment.zone}</div>
-				<div class="route-tooltip-state">${getRouteStateLabel(segment)}</div>
-				<div class="route-tooltip-detail">${getRouteDetailLabel(segment)}</div>
-				<div class="route-tooltip-detail">${getConfidenceLabel(segment)}</div>
+				<div class="route-tooltip-kicker">${corridor.serviceProfile}</div>
+				<div class="route-tooltip-name">${corridor.name}</div>
+				<div class="route-tooltip-zone">${corridor.zone}</div>
+				<div class="route-tooltip-state">${getCorridorStateLabel(corridor, data)}</div>
+				<div class="route-tooltip-detail">${getCorridorDetailLabel(corridor)}</div>
+				<div class="route-tooltip-detail">${getConfidenceLabel(corridor)}</div>
+				<div class="route-tooltip-detail">${corridor.audienceNotes[selectedAudience]}</div>
 			</div>
 		`;
 	}
 
 	function buildStopTooltip(stop: Stop) {
+		const routeCodes = data.transit.routes
+			.filter((route) => stop.transitRouteIds.includes(route.id))
+			.map((route) => route.code)
+			.join(' · ');
+
 		return `
 			<div class="route-tooltip-shell">
 				<div class="route-tooltip-kicker">${getStopStatusLabel(stop.status)}</div>
 				<div class="route-tooltip-name">${stop.name}</div>
 				<div class="route-tooltip-detail">${stop.confidence}% confidence</div>
+				<div class="route-tooltip-detail">${routeCodes || 'No mapped lines'}</div>
 				<div class="route-tooltip-detail">${stop.note}</div>
 			</div>
 		`;
 	}
 
 	function buildIncidentTooltip(incident: Incident) {
+		const audienceImpact = incident.audienceImpact[selectedAudience] ?? incident.responseGuidance;
+
 		return `
 			<div class="route-tooltip-shell">
 				<div class="route-tooltip-kicker">${getIncidentSeverityLabel(incident.severity)}</div>
 				<div class="route-tooltip-name">${incident.title}</div>
 				<div class="route-tooltip-detail">${getSignalSourceLabel(incident.source)} · ${incident.reportedMinutesAgo} min ago</div>
 				<div class="route-tooltip-detail">${incident.summary}</div>
+				<div class="route-tooltip-detail">${audienceImpact}</div>
 			</div>
 		`;
 	}
 
-	function getSegmentGeometry(segment: Segment): LatLngExpression[] {
-		return (routeGeometries[segment.id] ?? segment.routeWaypoints) as LatLngExpression[];
+	function getCorridorGeometry(corridor: MobilityCorridor): LatLngExpression[] {
+		return (routeGeometries[corridor.id] ?? corridor.routeWaypoints) as LatLngExpression[];
 	}
 </script>
 
@@ -713,68 +639,49 @@
 			'Suisse Intl', 'Avenir Next', 'Segoe UI', 'Helvetica Neue', sans-serif;
 	}
 
-	:global(.leaflet-tile) {
-		filter: grayscale(0.85) saturate(0.45) contrast(0.96) brightness(1.06);
+	:global(.route-map-tooltip .leaflet-tooltip-content) {
+		margin: 0;
 	}
 
 	:global(.route-map-tooltip) {
 		border: 0;
 		border-radius: 18px;
-		box-shadow: 0 18px 44px rgba(20, 32, 42, 0.18);
-		background: rgba(248, 244, 236, 0.97);
+		box-shadow: 0 16px 44px rgba(17, 34, 52, 0.18);
+		background: rgba(252, 249, 242, 0.96);
 		color: #112234;
+		padding: 0;
 	}
 
-	:global(.route-map-tooltip::before) {
+	:global(.route-map-tooltip:before) {
 		display: none;
 	}
 
-	:global(.route-map-tooltip .leaflet-tooltip-content) {
-		margin: 0;
-	}
-
 	:global(.route-tooltip-shell) {
-		min-width: 188px;
-		padding: 10px 12px;
+		display: grid;
+		gap: 4px;
+		max-width: 260px;
+		padding: 12px 14px;
 	}
 
 	:global(.route-tooltip-kicker) {
-		font-size: 10px;
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		letter-spacing: 0.18em;
-		color: #5d6d7e;
+		color: #7a6851;
 	}
 
 	:global(.route-tooltip-name) {
-		margin-top: 6px;
-		font-size: 14px;
+		font-size: 0.95rem;
 		font-weight: 700;
+		line-height: 1.2;
 	}
 
-	:global(.route-tooltip-zone) {
-		margin-top: 4px;
-		font-size: 12px;
-		color: #556476;
-	}
-
-	:global(.route-tooltip-state) {
-		margin-top: 8px;
-		font-size: 12px;
-		color: #112234;
-	}
-
+	:global(.route-tooltip-zone),
+	:global(.route-tooltip-state),
 	:global(.route-tooltip-detail) {
-		margin-top: 4px;
-		font-size: 12px;
-		line-height: 1.4;
-		color: #556476;
+		font-size: 0.82rem;
+		line-height: 1.45;
+		color: #51606d;
 	}
-
-	:global(.leaflet-control-attribution) {
-		border-radius: 999px;
-		margin: 14px;
-		padding: 3px 9px;
-		box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
-		background: rgba(248, 244, 236, 0.84);
-	}
- </style>
+</style>
