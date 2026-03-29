@@ -33,61 +33,61 @@ const priorityWeight: Record<Urgency, number> = {
 
 const MOVA_PLATFORM: PlatformMetadata = {
 	name: 'Mova',
-	strapline: 'One mobility intelligence layer for citizens, operators, and city teams.',
+	strapline: 'Uma camada unica de inteligencia de mobilidade para cidadaos, operadores e equipas municipais.',
 	summary:
-		'A Maputo-first mobility mock that combines corridor pressure, public transport visibility, and audience-specific decision support in one shared operating surface.',
+		'Um mock de mobilidade centrado em Maputo que combina pressao nos corredores, visibilidade do transporte publico e apoio a decisao por audiencia numa unica superficie operacional partilhada.',
 	city: 'Maputo + Matola',
-	liveWindowLabel: 'Live mock state · refreshed within 5 minutes',
+	liveWindowLabel: 'Estado mock em direto · atualizado nos ultimos 5 minutos',
 	trustNotes: [
-		'Confidence and freshness are visible on every major corridor.',
-		'Crowd input is blended with automated probes and operator verification.',
-		'Recommendations change by audience, but every view stays anchored to the same city state.'
+		'A confianca e a atualizacao dos dados estao visiveis em todos os corredores principais.',
+		'Os contributos da comunidade sao combinados com sondas automaticas e verificacao operacional.',
+		'As recomendacoes mudam consoante a audiencia, mas todas as vistas permanecem ancoradas ao mesmo estado da cidade.'
 	],
 	sourceChannels: [
 		{
 			id: 'automated',
-			label: 'Automated probes',
+			label: 'Sondas automaticas',
 			description:
-				'Driver phones, fleet trackers, and AVL feeds contribute continuous motion traces across the city.'
+				'Telemoveis de condutores, localizadores de frota e feeds AVL contribuem com rastos continuos de movimento em toda a cidade.'
 		},
 		{
 			id: 'crowdsourced',
-			label: 'Crowd validation',
+			label: 'Validacao da comunidade',
 			description:
-				'Passengers, drivers, and dispatchers confirm curb drift, delays, and boarding pressure in near real time.'
+				'Passageiros, condutores e despachantes confirmam deslocacao de paragens, atrasos e pressao de embarque quase em tempo real.'
 		},
 		{
 			id: 'operator',
-			label: 'Operational verification',
+			label: 'Verificacao operacional',
 			description:
-				'Fleet teams, TPM, and control rooms validate high-impact incidents before escalation.'
+				'Equipas de frota, TPM e centros de controlo validam incidentes de elevado impacto antes da escalada.'
 		}
 	],
 	dashboards: [
 		{
 			audience: 'b2c',
-			label: 'Citizen',
-			headline: 'Move through Maputo with less guesswork.',
+			label: 'Cidadao',
+			headline: 'Mova-se em Maputo com menos improviso.',
 			summary:
-				'Show route alternatives, departure timing, safety context, and public transport visibility for daily movement.',
+				'Mostra alternativas de rota, horario de saida, contexto de seguranca e visibilidade do transporte publico para deslocacoes diarias.',
 			defaultCorridorId: 'av-mocambique',
-			focusIds: ['av-mocambique', 'guerra-popular', 'julius-nyerere']
+			focusIds: ['av-mocambique', 'combatentes-spine', 'julius-nyerere']
 		},
 		{
 			audience: 'b2b',
-			label: 'Business',
-			headline: 'Protect fleet reliability and operating margin.',
+			label: 'Empresa',
+			headline: 'Proteja a fiabilidade da frota e a margem operacional.',
 			summary:
-				'Turn corridor pressure into dispatch decisions, ETA buffers, and cost exposure control for business operations.',
+				'Transforma a pressao dos corredores em decisoes de despacho, margens de ETA e controlo da exposicao a custos para operacoes empresariais.',
 			defaultCorridorId: 'n4-matola',
-			focusIds: ['n4-matola', 'guerra-popular', 'marginal']
+			focusIds: ['n4-matola', 'combatentes-spine', 'marginal']
 		},
 		{
 			audience: 'b2g',
-			label: 'Government',
-			headline: 'See choke points early enough to act.',
+			label: 'Governo',
+			headline: 'Veja os pontos de estrangulamento a tempo de agir.',
 			summary:
-				'Support corridor management, incident response, and infrastructure prioritization from one city-wide view.',
+				'Apoia a gestao de corredores, a resposta a incidentes e a priorizacao de infraestrutura a partir de uma unica vista da cidade.',
 			defaultCorridorId: 'combatentes-spine',
 			focusIds: ['combatentes-spine', 'marginal', 'n4-matola']
 		}
@@ -100,8 +100,8 @@ export const MAPUTO_CORRIDORS: MobilityCorridor[] = [
 		name: 'Av. de Mocambique',
 		zone: 'Zimpeto -> Combatentes',
 		description:
-			'Primary northern commuter spine carrying dense weekday inflows into central Maputo.',
-		serviceProfile: 'High-density commuter corridor',
+			'Eixo pendular principal do norte, transportando fluxos intensos de dias uteis para o centro de Maputo.',
+		serviceProfile: 'Corredor pendular de alta densidade',
 		routeWaypoints: [
 			[-25.879, 32.543],
 			[-25.9031, 32.5579],
@@ -124,14 +124,14 @@ export const MAPUTO_CORRIDORS: MobilityCorridor[] = [
 		peakWindows: ['06:10-08:20', '16:40-18:30'],
 		linkedTransitRouteIds: ['chapa-005', 'chapa-020'],
 		planningUseCases: [
-			'Balance morning inflows before Combatentes receives overflow from multiple feeder routes.',
-			'Measure informal stop drift to support safer pickup areas and curb management.',
-			'Trigger earlier departure guidance for commuters headed into Baixa.'
+			'Equilibrar os fluxos da manha antes de Combatentes receber excesso de procura de varios corredores alimentadores.',
+			'Medir a deslocacao informal das paragens para apoiar zonas de recolha mais seguras e melhor gestao de berma.',
+			'Ativar recomendacoes de saida mais cedo para quem segue para a Baixa.'
 		],
 		audienceNotes: {
-			b2c: 'Best for early commuters before 06:40. After that, boarding pressure and stop drift make arrivals less predictable.',
-			b2b: 'Northbound field and delivery crews need larger buffers because queueing begins before downtown incidents are visible.',
-			b2g: 'This is the earliest city-wide pressure signal for morning demand and should trigger curb and flow interventions at Combatentes.'
+			b2c: 'Funciona melhor para quem sai cedo, antes das 06:40. Depois disso, a pressao de embarque e a deslocacao das paragens tornam a chegada menos previsivel.',
+			b2b: 'Equipas de terreno e distribuicao no sentido norte-sul precisam de margens maiores, porque as filas começam antes de os incidentes no centro se tornarem visiveis.',
+			b2g: 'Este e o sinal mais cedo de pressao a escala da cidade para a procura da manha e deve acionar intervencoes de berma e fluidez em Combatentes.'
 		}
 	},
 	{
@@ -139,8 +139,8 @@ export const MAPUTO_CORRIDORS: MobilityCorridor[] = [
 		name: 'N4 / Entrada da Matola',
 		zone: 'Matola Gare -> Machava',
 		description:
-			'Industrial gateway linking Matola commuter demand, warehouse access, and cross-city logistics movement.',
-		serviceProfile: 'Industrial and commuter gateway',
+			'Porta de entrada industrial que liga a procura pendular da Matola, o acesso a armazens e a logistica entre diferentes zonas da cidade.',
+		serviceProfile: 'Porta industrial e pendular',
 		routeWaypoints: [
 			[-25.921, 32.455],
 			[-25.9196, 32.4795],
@@ -163,23 +163,23 @@ export const MAPUTO_CORRIDORS: MobilityCorridor[] = [
 		peakWindows: ['05:40-07:30', '15:45-17:30'],
 		linkedTransitRouteIds: ['chapa-015', 'tpm-matola'],
 		planningUseCases: [
-			'Coordinate industrial gate access with commuter peaks near Machava.',
-			'Improve ETA buffers for warehouse dispatch and corporate transport.',
-			'Flag loading friction before it spills back onto the Matola approach.'
+			'Coordenar o acesso a portarias industriais com os picos pendulares perto de Machava.',
+			'Melhorar as margens de ETA para despacho de armazem e transporte corporativo.',
+			'Sinalizar friccao de carga antes que o impacto regresse ao acesso da Matola.'
 		],
 		audienceNotes: {
-			b2c: 'Works best before shift changes. When warehouse loading overlaps with chapa demand, travel times jump quickly.',
-			b2b: 'This corridor determines dispatch reliability for logistics and service fleets moving between Matola and central Maputo.',
-			b2g: 'Machava should be treated as a managed pressure zone because commercial access and public mobility collide here.'
+			b2c: 'Resulta melhor antes das mudancas de turno. Quando a carga dos armazens coincide com a procura de chapas, os tempos de viagem sobem rapidamente.',
+			b2b: 'Este corredor determina a fiabilidade do despacho para frotas logisticas e de servico entre a Matola e o centro de Maputo.',
+			b2g: 'Machava deve ser tratada como uma zona de pressao gerida, porque aqui colidem o acesso comercial e a mobilidade publica.'
 		}
 	},
 	{
 		id: 'combatentes-spine',
-		name: 'Combatentes Spine',
+		name: 'Eixo de Combatentes',
 		zone: 'Combatentes -> Baixa',
 		description:
-			'Central transfer spine where boarding overflow and lane friction reshape the quality of downtown access.',
-		serviceProfile: 'Core transfer spine',
+			'Eixo central de transbordo onde o excesso de embarque e a friccao entre faixas alteram a qualidade do acesso ao centro.',
+		serviceProfile: 'Eixo principal de transbordo',
 		routeWaypoints: [
 			[-25.946, 32.582],
 			[-25.9557, 32.5788],
@@ -201,14 +201,14 @@ export const MAPUTO_CORRIDORS: MobilityCorridor[] = [
 		peakWindows: ['06:50-09:10', '16:20-18:10'],
 		linkedTransitRouteIds: ['chapa-005', 'chapa-015', 'chapa-020'],
 		planningUseCases: [
-			'Detect curbside overflow before it blocks through movement into Baixa.',
-			'Coordinate downtown handoffs for logistics and corporate transport.',
-			'Prioritize enforcement and temporary lane management during surge periods.'
+			'Detetar excesso de ocupacao na berma antes de bloquear o movimento de passagem para a Baixa.',
+			'Coordenar entregas e handoffs no centro para logistica e transporte corporativo.',
+			'Priorizar fiscalizacao e gestao temporaria de faixas durante periodos de pico.'
 		],
 		audienceNotes: {
-			b2c: 'If this spine is unstable, transfers into Baixa become the main source of uncertainty even when origin corridors look normal.',
-			b2b: 'Downtown delivery waves should be timed around this corridor because small disruptions here amplify across multiple routes.',
-			b2g: 'This is the most sensitive control point for transfer discipline, curb access, and visible incident response in the core.'
+			b2c: 'Se este eixo estiver instavel, os transbordos para a Baixa tornam-se a principal fonte de incerteza, mesmo quando os corredores de origem parecem normais.',
+			b2b: 'As vagas de entrega no centro devem ser calendarizadas em funcao deste corredor, porque pequenas pertubacoes aqui amplificam-se em varias rotas.',
+			b2g: 'Este e o ponto de controlo mais sensivel para disciplina de transbordo, acesso a berma e resposta visivel a incidentes no centro.'
 		}
 	},
 	{
@@ -216,8 +216,8 @@ export const MAPUTO_CORRIDORS: MobilityCorridor[] = [
 		name: 'Av. 24 de Julho',
 		zone: 'Baixa -> Museu',
 		description:
-			'Central connector balancing civic demand, business access, and transfer movement toward Museu.',
-		serviceProfile: 'Mixed civic connector',
+			'Ligacao central que equilibra procura civica, acesso empresarial e movimentos de transbordo em direcao ao Museu.',
+		serviceProfile: 'Ligacao civica mista',
 		routeWaypoints: [
 			[-25.969, 32.572],
 			[-25.9677, 32.5751],
@@ -239,14 +239,14 @@ export const MAPUTO_CORRIDORS: MobilityCorridor[] = [
 		peakWindows: ['07:10-08:45', '17:00-18:20'],
 		linkedTransitRouteIds: ['chapa-020', 'tpm-matola'],
 		planningUseCases: [
-			'Protect dependable cross-town movement when downtown access is unstable.',
-			'Preserve service access to business and civic destinations around Museu.',
-			'Serve as a lower-friction fallback when central boarding pressure increases.'
+			'Proteger deslocacoes fiaveis entre zonas da cidade quando o acesso ao centro esta instavel.',
+			'Preservar o acesso a servicos para destinos empresariais e civicos em redor do Museu.',
+			'Servir como alternativa de menor friccao quando a pressao de embarque no centro aumenta.'
 		],
 		audienceNotes: {
-			b2c: 'Usually the cleanest central connector for predictable trips into Museu and nearby civic destinations.',
-			b2b: 'Use it as the default fallback for business movement when Combatentes and Baixa curb pressure rise.',
-			b2g: 'This corridor shows whether central mitigation is working because it should remain more stable than transfer-heavy spines.'
+			b2c: 'Habitualmente e a ligacao central mais limpa para viagens previsiveis para o Museu e destinos civicos proximos.',
+			b2b: 'Use-o como alternativa por defeito para movimento empresarial quando sobe a pressao de berma em Combatentes e na Baixa.',
+			b2g: 'Este corredor mostra se a mitigacao central esta a funcionar, porque deve manter-se mais estavel do que os eixos com forte transbordo.'
 		}
 	},
 	{
@@ -254,8 +254,8 @@ export const MAPUTO_CORRIDORS: MobilityCorridor[] = [
 		name: 'Av. da Marginal',
 		zone: 'Costa do Sol -> Museu',
 		description:
-			'Coastal corridor whose performance swings quickly with drainage issues, weather, and leisure demand.',
-		serviceProfile: 'Coastal distributor',
+			'Corredor costeiro cujo desempenho oscila rapidamente com problemas de drenagem, meteorologia e procura de lazer.',
+		serviceProfile: 'Distribuidor costeiro',
 		routeWaypoints: [
 			[-25.918, 32.642],
 			[-25.9435, 32.6175],
@@ -277,14 +277,14 @@ export const MAPUTO_CORRIDORS: MobilityCorridor[] = [
 		peakWindows: ['07:00-08:30', '17:10-19:00'],
 		linkedTransitRouteIds: ['tpm-costa'],
 		planningUseCases: [
-			'Maintain a reliable coastal fallback when inland connectors degrade.',
-			'Flag flood or drainage events before they affect response routes.',
-			'Protect event-day access and public transport reliability to the shoreline.'
+			'Manter uma alternativa costeira fiavel quando as ligacoes interiores degradam.',
+			'Sinalizar eventos de inundacao ou drenagem antes de afetarem rotas de resposta.',
+			'Proteger o acesso em dias de evento e a fiabilidade do transporte publico para a orla.'
 		],
 		audienceNotes: {
-			b2c: 'A useful fallback for coast-side commuters, but weather and drainage issues can make it unreliable very quickly.',
-			b2b: 'High-value or time-sensitive routes should avoid this corridor when flooding indicators appear because recovery is uneven.',
-			b2g: 'Drainage and event management are the main levers here; the corridor needs rapid status visibility rather than constant enforcement.'
+			b2c: 'E uma alternativa util para quem se desloca na zona costeira, mas a meteorologia e os problemas de drenagem podem torná-lo pouco fiavel muito depressa.',
+			b2b: 'Rotas de elevado valor ou sensiveis ao tempo devem evitar este corredor quando surgem indicadores de inundacao, porque a recuperacao e desigual.',
+			b2g: 'A drenagem e a gestao de eventos sao as principais alavancas aqui; o corredor precisa de visibilidade rapida do estado, mais do que fiscalizacao constante.'
 		}
 	},
 	{
@@ -292,8 +292,8 @@ export const MAPUTO_CORRIDORS: MobilityCorridor[] = [
 		name: 'Av. Mao Tse Tung',
 		zone: 'Combatentes -> Museu',
 		description:
-			'Midtown relief corridor that redistributes demand from Combatentes toward the civic core.',
-		serviceProfile: 'Midtown relief corridor',
+			'Corredor de alivio de zona intermédia que redistribui procura de Combatentes para o nucleo civico.',
+		serviceProfile: 'Corredor de alivio intermédio',
 		routeWaypoints: [
 			[-25.946, 32.582],
 			[-25.9537, 32.5914],
@@ -315,14 +315,14 @@ export const MAPUTO_CORRIDORS: MobilityCorridor[] = [
 		peakWindows: ['06:40-08:10', '16:50-18:20'],
 		linkedTransitRouteIds: ['chapa-020'],
 		planningUseCases: [
-			'Carry overflow away from Combatentes when downtown spines degrade.',
-			'Support safer trip planning into Museu from midtown origins.',
-			'Preserve secondary access for emergency and business routing.'
+			'Absorver excesso de procura de Combatentes quando os eixos centrais degradam.',
+			'Apoiar planeamento de viagens mais seguro para o Museu a partir de origens intermédias.',
+			'Preservar acessos secundarios para emergencia e roteamento empresarial.'
 		],
 		audienceNotes: {
-			b2c: 'A practical relief route when downtown boarding pressure rises, especially for trips ending near Museu.',
-			b2b: 'Useful for rerouting smaller fleets or service teams that do not need direct Baixa access.',
-			b2g: 'This corridor shows whether the city still has fallback capacity when Combatentes is under strain.'
+			b2c: 'E uma rota de alivio pratica quando sobe a pressao de embarque no centro, sobretudo para viagens com destino ao Museu.',
+			b2b: 'Util para desviar frotas pequenas ou equipas de servico que nao precisam de acesso direto a Baixa.',
+			b2g: 'Este corredor mostra se a cidade ainda tem capacidade de alternativa quando Combatentes esta sob pressao.'
 		}
 	},
 	{
@@ -330,8 +330,8 @@ export const MAPUTO_CORRIDORS: MobilityCorridor[] = [
 		name: 'Av. Julius Nyerere',
 		zone: 'Museu -> Costa do Sol',
 		description:
-			'Northeast distributor linking Museu transfers, schools, residential demand, and the coastal edge.',
-		serviceProfile: 'Residential and school distributor',
+			'Distribuidor nordeste que liga transbordos no Museu, escolas, procura residencial e a frente costeira.',
+		serviceProfile: 'Distribuidor residencial e escolar',
 		routeWaypoints: [
 			[-25.964, 32.596],
 			[-25.9504, 32.6127],
@@ -354,14 +354,14 @@ export const MAPUTO_CORRIDORS: MobilityCorridor[] = [
 		peakWindows: ['06:50-08:00', '15:30-17:10'],
 		linkedTransitRouteIds: ['tpm-costa'],
 		planningUseCases: [
-			'Maintain predictable movement for school, residential, and coastal demand.',
-			'Act as a stable fallback when the Marginal becomes weather-sensitive.',
-			'Protect east-side access to Museu interchange and civic destinations.'
+			'Manter movimentos previsiveis para procura escolar, residencial e costeira.',
+			'Servir de alternativa estavel quando a Marginal se torna sensivel a condicoes meteorologicas.',
+			'Proteger o acesso da zona este ao interface do Museu e a destinos civicos.'
 		],
 		audienceNotes: {
-			b2c: 'Usually the safest and most dependable choice for coast-side school and residential trips into Museu.',
-			b2b: 'A better corridor than the Marginal for predictable east-side service runs when conditions are unstable.',
-			b2g: 'Keep this corridor dependable to preserve network resilience when the coastal edge is disrupted.'
+			b2c: 'Habitualmente e a opcao mais segura e fiavel para deslocacoes escolares e residenciais da zona costeira para o Museu.',
+			b2b: 'E um corredor melhor do que a Marginal para operacoes de servico previsiveis na zona este quando as condicoes estao instaveis.',
+			b2g: 'Manter este corredor fiavel ajuda a preservar a resiliencia da rede quando a frente costeira esta perturbada.'
 		}
 	}
 ];
@@ -372,7 +372,7 @@ export const MAPUTO_TRANSIT_ROUTES: TransitRoute[] = [
 		code: '005',
 		name: 'Zimpeto - Baixa',
 		mode: 'chapa',
-		operator: 'Northern chapa association',
+		operator: 'Associacao de chapas do norte',
 		corridorIds: ['av-mocambique', 'combatentes-spine'],
 		stopIds: [
 			'zimpeto-terminal',
@@ -384,14 +384,14 @@ export const MAPUTO_TRANSIT_ROUTES: TransitRoute[] = [
 		serviceWindow: '05:00-21:00',
 		headwayMinutes: [4, 10],
 		reliability: 63,
-		fareLabel: 'Cash fare, low-cost frequent corridor'
+		fareLabel: 'Tarifa em dinheiro, corredor frequente de baixo custo'
 	},
 	{
 		id: 'chapa-015',
 		code: '015',
 		name: 'Matola Gare - Baixa',
 		mode: 'chapa',
-		operator: 'Matola corridor operators',
+		operator: 'Operadores do corredor da Matola',
 		corridorIds: ['n4-matola', 'combatentes-spine'],
 		stopIds: [
 			'matola-gare',
@@ -403,20 +403,20 @@ export const MAPUTO_TRANSIT_ROUTES: TransitRoute[] = [
 		serviceWindow: '05:00-20:30',
 		headwayMinutes: [5, 12],
 		reliability: 61,
-		fareLabel: 'Cash fare with strong commuter demand'
+		fareLabel: 'Tarifa em dinheiro com forte procura pendular'
 	},
 	{
 		id: 'chapa-020',
 		code: '020',
-		name: 'Combatentes - Museu Relief',
+		name: 'Combatentes - Museu Alivio',
 		mode: 'chapa',
-		operator: 'Urban feeder operators',
+		operator: 'Operadores alimentadores urbanos',
 		corridorIds: ['av-mocambique', 'mao-tse-tung', 'vinte-quatro-julho'],
 		stopIds: ['junta-combatentes', 'malhangalene', 'museu-hub', 'baixa-central'],
 		serviceWindow: '05:30-20:00',
 		headwayMinutes: [6, 14],
 		reliability: 68,
-		fareLabel: 'Flexible transfer route for midtown connections'
+		fareLabel: 'Rota flexivel de transbordo para ligacoes intermédias'
 	},
 	{
 		id: 'tpm-costa',
@@ -429,12 +429,12 @@ export const MAPUTO_TRANSIT_ROUTES: TransitRoute[] = [
 		serviceWindow: '05:30-22:00',
 		headwayMinutes: [10, 18],
 		reliability: 76,
-		fareLabel: 'Formal bus corridor with more stable stopping patterns'
+		fareLabel: 'Corredor formal de autocarro com padroes de paragem mais estaveis'
 	},
 	{
 		id: 'tpm-matola',
 		code: 'TPM-Matola',
-		name: 'Matola Express - Museu',
+		name: 'Matola Expresso - Museu',
 		mode: 'bus',
 		operator: 'TPM',
 		corridorIds: ['n4-matola', 'vinte-quatro-julho'],
@@ -442,18 +442,18 @@ export const MAPUTO_TRANSIT_ROUTES: TransitRoute[] = [
 		serviceWindow: '05:20-21:10',
 		headwayMinutes: [12, 20],
 		reliability: 72,
-		fareLabel: 'Express municipal service for commuter and civic trips'
+		fareLabel: 'Servico municipal expresso para deslocacoes pendulares e civicas'
 	}
 ];
 
 export const MAPUTO_STOPS: TransitStop[] = [
 	{
 		id: 'zimpeto-terminal',
-		name: 'Zimpeto Terminal',
+		name: 'Terminal do Zimpeto',
 		coordinates: [-25.879, 32.543],
 		status: 'interchange',
 		confidence: 94,
-		note: 'Large northern transfer hub with repeat chapa clustering.',
+		note: 'Grande interface de transbordo a norte com concentracao recorrente de chapas.',
 		corridorIds: ['av-mocambique'],
 		transitRouteIds: ['chapa-005']
 	},
@@ -463,17 +463,17 @@ export const MAPUTO_STOPS: TransitStop[] = [
 		coordinates: [-25.892, 32.551],
 		status: 'dynamic',
 		confidence: 75,
-		note: 'Pickup edge moves around market frontage during peak boarding.',
+		note: 'A zona de recolha desloca-se em torno da frente do mercado durante os picos de embarque.',
 		corridorIds: ['av-mocambique'],
 		transitRouteIds: ['chapa-005']
 	},
 	{
 		id: 'junta-combatentes',
-		name: 'Combatentes Junction',
+		name: 'Entrocamento de Combatentes',
 		coordinates: [-25.946, 32.582],
 		status: 'interchange',
 		confidence: 97,
-		note: 'Key transfer node linking north, Matola, downtown, and midtown movement.',
+		note: 'No critico de transbordo que liga o norte, a Matola, o centro e os movimentos das zonas intermédias.',
 		corridorIds: ['av-mocambique', 'combatentes-spine', 'mao-tse-tung'],
 		transitRouteIds: ['chapa-005', 'chapa-015', 'chapa-020']
 	},
@@ -483,27 +483,27 @@ export const MAPUTO_STOPS: TransitStop[] = [
 		coordinates: [-25.921, 32.455],
 		status: 'interchange',
 		confidence: 92,
-		note: 'Large commuter entry point connecting Matola inflow with central Maputo demand.',
+		note: 'Grande ponto de entrada pendular que liga o fluxo da Matola a procura do centro de Maputo.',
 		corridorIds: ['n4-matola'],
 		transitRouteIds: ['chapa-015', 'tpm-matola']
 	},
 	{
 		id: 'machava-junction',
-		name: 'Machava Junction',
+		name: 'Entrocamento de Machava',
 		coordinates: [-25.9248, 32.514],
 		status: 'dynamic',
 		confidence: 72,
-		note: 'Informal boarding area that shifts with warehouse shifts and curb access.',
+		note: 'Zona informal de embarque que se desloca com os turnos dos armazens e o acesso a berma.',
 		corridorIds: ['n4-matola'],
 		transitRouteIds: ['chapa-015']
 	},
 	{
 		id: 'machava-terminal',
-		name: 'Machava Terminal',
+		name: 'Terminal de Machava',
 		coordinates: [-25.9318, 32.5397],
 		status: 'confirmed',
 		confidence: 88,
-		note: 'Stable turnaround node before vehicles merge into central access corridors.',
+		note: 'No de retorno estavel antes de os veiculos entrarem nos corredores de acesso central.',
 		corridorIds: ['n4-matola'],
 		transitRouteIds: ['chapa-015', 'tpm-matola']
 	},
@@ -513,7 +513,7 @@ export const MAPUTO_STOPS: TransitStop[] = [
 		coordinates: [-25.969, 32.572],
 		status: 'interchange',
 		confidence: 95,
-		note: 'Dense interchange tied to retail, ferry, office, and logistics activity.',
+		note: 'Interface denso ligado a comercio, ferry, escritorios e atividade logistica.',
 		corridorIds: ['combatentes-spine', 'vinte-quatro-julho'],
 		transitRouteIds: ['chapa-005', 'chapa-015', 'chapa-020', 'tpm-matola']
 	},
@@ -523,17 +523,17 @@ export const MAPUTO_STOPS: TransitStop[] = [
 		coordinates: [-25.9649, 32.5756],
 		status: 'dynamic',
 		confidence: 70,
-		note: 'Passenger pickup edge fluctuates with curb access and event spillover.',
+		note: 'A zona de recolha de passageiros oscila com o acesso a berma e o excesso de procura em dias de evento.',
 		corridorIds: ['combatentes-spine'],
 		transitRouteIds: ['chapa-005']
 	},
 	{
 		id: 'museu-hub',
-		name: 'Museu Hub',
+		name: 'Interface do Museu',
 		coordinates: [-25.964, 32.596],
 		status: 'interchange',
 		confidence: 96,
-		note: 'Core civic and coastal interchange for TPM and relief chapa routes.',
+		note: 'Interface principal civico e costeiro para TPM e rotas de alivio de chapas.',
 		corridorIds: ['vinte-quatro-julho', 'marginal', 'mao-tse-tung', 'julius-nyerere'],
 		transitRouteIds: ['chapa-020', 'tpm-costa', 'tpm-matola']
 	},
@@ -543,7 +543,7 @@ export const MAPUTO_STOPS: TransitStop[] = [
 		coordinates: [-25.9537, 32.5914],
 		status: 'confirmed',
 		confidence: 84,
-		note: 'Reliable midtown pickup cluster with moderate dwell times.',
+		note: 'Zona de recolha intermédia fiavel, com tempos de espera moderados.',
 		corridorIds: ['mao-tse-tung'],
 		transitRouteIds: ['chapa-020']
 	},
@@ -553,17 +553,17 @@ export const MAPUTO_STOPS: TransitStop[] = [
 		coordinates: [-25.9504, 32.6127],
 		status: 'confirmed',
 		confidence: 82,
-		note: 'Residential stop used by school traffic, commuters, and TPM riders.',
+		note: 'Paragem residencial usada por trafego escolar, pendulares e utilizadores da TPM.',
 		corridorIds: ['julius-nyerere'],
 		transitRouteIds: ['tpm-costa']
 	},
 	{
 		id: 'triunfo-fringe',
-		name: 'Triunfo Fringe',
+		name: 'Franja do Triunfo',
 		coordinates: [-25.9313, 32.6328],
 		status: 'dynamic',
 		confidence: 68,
-		note: 'Stop location drifts with beach demand and roadside parking pressure.',
+		note: 'A localizacao da paragem desloca-se com a procura da praia e a pressao de estacionamento em berma.',
 		corridorIds: ['julius-nyerere', 'marginal'],
 		transitRouteIds: ['tpm-costa']
 	},
@@ -573,7 +573,7 @@ export const MAPUTO_STOPS: TransitStop[] = [
 		coordinates: [-25.918, 32.642],
 		status: 'interchange',
 		confidence: 90,
-		note: 'Coastal transfer anchor with strong evening and weekend demand swings.',
+		note: 'Ponto de ancoragem de transbordo costeiro com fortes oscilacoes de procura ao fim do dia e ao fim de semana.',
 		corridorIds: ['marginal', 'julius-nyerere'],
 		transitRouteIds: ['tpm-costa']
 	}
@@ -582,7 +582,7 @@ export const MAPUTO_STOPS: TransitStop[] = [
 export const MAPUTO_INCIDENTS: Incident[] = [
 	{
 		id: 'combatentes-overflow',
-		title: 'Combatentes curbside overflow',
+		title: 'Excesso de embarque na berma em Combatentes',
 		coordinates: [-25.9462, 32.5824],
 		severity: 'critical',
 		category: 'boarding',
@@ -590,19 +590,19 @@ export const MAPUTO_INCIDENTS: Incident[] = [
 		source: 'crowdsourced',
 		reportedMinutesAgo: 8,
 		summary:
-			'Improvised boarding and roadside waiting are spilling into through lanes at the junction.',
+			'O embarque improvisado e a espera em berma estao a invadir as faixas de passagem no entroncamento.',
 		confidence: 88,
 		corridorIds: ['av-mocambique', 'combatentes-spine', 'mao-tse-tung'],
 		audienceImpact: {
-			b2c: 'Expect transfer delays and lower predictability for trips finishing in Baixa.',
-			b2b: 'Downtown deliveries and staff transport should avoid immediate handoffs through Combatentes.',
-			b2g: 'This needs curb discipline and visible traffic management before it cascades into Baixa.'
+			b2c: 'Espere atrasos nos transbordos e menor previsibilidade para viagens com destino final a Baixa.',
+			b2b: 'Entregas no centro e transporte de pessoal devem evitar handoffs imediatos por Combatentes.',
+			b2g: 'Isto exige disciplina de berma e gestao visivel do trafego antes de se propagar para a Baixa.'
 		},
-		responseGuidance: 'Deploy curb marshaling, enforce dwell limits, and push alternative routing through Mao Tse Tung.'
+		responseGuidance: 'Desdobrar gestao de berma, impor limites de permanencia e empurrar o roteamento alternativo pela Mao Tse Tung.'
 	},
 	{
 		id: 'machava-loading-friction',
-		title: 'Machava loading friction',
+		title: 'Friccao de carga em Machava',
 		coordinates: [-25.9242, 32.515],
 		severity: 'disruption',
 		category: 'access',
@@ -610,19 +610,19 @@ export const MAPUTO_INCIDENTS: Incident[] = [
 		source: 'operator',
 		reportedMinutesAgo: 14,
 		summary:
-			'Freight access and commuter loading cycles are compressing lane capacity near warehouse gates.',
+			'Os ciclos de acesso de carga e de embarque pendular estao a comprimir a capacidade das faixas perto das portarias dos armazens.',
 		confidence: 84,
 		corridorIds: ['n4-matola'],
 		audienceImpact: {
-			b2c: 'Shift-change trips are slowing down and stop positions are less stable near Machava.',
-			b2b: 'Warehouse dispatch and service fleets should widen buffers before entering Machava.',
-			b2g: 'This is a recurring mixed-use conflict zone between freight access and public mobility.'
+			b2c: 'As viagens em mudanca de turno estao a abrandar e as posicoes das paragens estao menos estaveis perto de Machava.',
+			b2b: 'O despacho de armazem e as frotas de servico devem ampliar as margens antes de entrar em Machava.',
+			b2g: 'Esta e uma zona recorrente de conflito de uso misto entre acesso de carga e mobilidade publica.'
 		},
-		responseGuidance: 'Stage gate access control and separate loading windows from commuter peaks.'
+		responseGuidance: 'Preparar controlo de acesso a portarias e separar janelas de carga dos picos pendulares.'
 	},
 	{
 		id: 'baixa-curbside-drift',
-		title: 'Baixa curbside drift',
+		title: 'Deslocacao da berma de embarque na Baixa',
 		coordinates: [-25.9663, 32.5742],
 		severity: 'advisory',
 		category: 'boarding',
@@ -630,19 +630,19 @@ export const MAPUTO_INCIDENTS: Incident[] = [
 		source: 'crowdsourced',
 		reportedMinutesAgo: 17,
 		summary:
-			'Passenger pickups have shifted one block east, increasing dwell times around central access points.',
+			'Os pontos de recolha de passageiros deslocaram-se um quarteirao para leste, aumentando os tempos de permanencia junto aos acessos centrais.',
 		confidence: 79,
 		corridorIds: ['combatentes-spine', 'vinte-quatro-julho'],
 		audienceImpact: {
-			b2c: 'Trips into Baixa remain possible, but boarding points may not match the usual curb location.',
-			b2b: 'Short urban delivery runs may lose time on the final handoff rather than on the main approach.',
-			b2g: 'This is an early warning for unmanaged curb demand in the downtown core.'
+			b2c: 'As viagens para a Baixa continuam possiveis, mas os pontos de embarque podem nao coincidir com a localizacao habitual.',
+			b2b: 'Entregas urbanas curtas podem perder tempo no handoff final, mais do que na aproximacao principal.',
+			b2g: 'Este e um aviso precoce de procura de berma sem gestao no nucleo do centro.'
 		},
-		responseGuidance: 'Reinforce pickup edges and monitor whether drift returns to the formal curb zone.'
+		responseGuidance: 'Reforcar as zonas de recolha e monitorizar se a deslocacao regressa a area formal de berma.'
 	},
 	{
 		id: 'marginal-flood-pocket',
-		title: 'Marginal flood pocket',
+		title: 'Bolsa de inundacao na Marginal',
 		coordinates: [-25.9439, 32.6178],
 		severity: 'disruption',
 		category: 'flooding',
@@ -650,19 +650,19 @@ export const MAPUTO_INCIDENTS: Incident[] = [
 		source: 'automated',
 		reportedMinutesAgo: 12,
 		summary:
-			'Speed probes show repeated braking and lane changes around a localized drainage issue.',
+			'As sondas de velocidade mostram travagens repetidas e mudancas de faixa em torno de um problema localizado de drenagem.',
 		confidence: 86,
 		corridorIds: ['marginal', 'julius-nyerere'],
 		audienceImpact: {
-			b2c: 'Coastal trips remain open, but the safer and steadier option is often Julius Nyerere.',
-			b2b: 'Sensitive or time-bound routes should avoid the Marginal until drainage is cleared.',
-			b2g: 'Drainage response here protects both coastal access and network resilience.'
+			b2c: 'As viagens costeiras continuam abertas, mas a opcao mais segura e estavel e muitas vezes a Julius Nyerere.',
+			b2b: 'Rotas sensiveis ou com restricao temporal devem evitar a Marginal ate a drenagem ser resolvida.',
+			b2g: 'A resposta de drenagem aqui protege tanto o acesso costeiro como a resiliencia da rede.'
 		},
-		responseGuidance: 'Dispatch drainage crews and publish fallback guidance toward Julius Nyerere.'
+		responseGuidance: 'Despachar equipas de drenagem e publicar orientacao de alternativa pela Julius Nyerere.'
 	},
 	{
 		id: 'museu-transfer-surge',
-		title: 'Museu transfer surge',
+		title: 'Pico de transbordos no Museu',
 		coordinates: [-25.9643, 32.5958],
 		severity: 'disruption',
 		category: 'congestion',
@@ -670,70 +670,70 @@ export const MAPUTO_INCIDENTS: Incident[] = [
 		source: 'operator',
 		reportedMinutesAgo: 10,
 		summary:
-			'Transfer demand is stacking curb occupancy around the museum interchange.',
+			'A procura de transbordo esta a acumular ocupacao de berma em torno do interface do Museu.',
 		confidence: 83,
 		corridorIds: ['vinte-quatro-julho', 'marginal', 'mao-tse-tung', 'julius-nyerere'],
 		audienceImpact: {
-			b2c: 'Trips ending at Museu should expect slower transfers even if inbound corridors still look stable.',
-			b2b: 'Museu-side handoffs need more dwell allowance and tighter sequencing.',
-			b2g: 'The interchange is absorbing pressure from multiple corridors and needs active monitoring.'
+			b2c: 'Viagens com destino ao Museu devem contar com transbordos mais lentos, mesmo que os corredores de entrada ainda parecam estaveis.',
+			b2b: 'Os handoffs na zona do Museu precisam de mais margem de permanencia e maior controlo de sequencia.',
+			b2g: 'O interface esta a absorver pressao de varios corredores e precisa de monitorizacao ativa.'
 		},
-		responseGuidance: 'Spread arrivals across relief corridors and keep curb turnover moving at Museu.'
+		responseGuidance: 'Distribuir chegadas pelos corredores de alivio e manter a rotacao da berma no Museu.'
 	}
 ];
 
 export const MAPUTO_HOTSPOTS: HotspotCluster[] = [
 	{
 		id: 'hotspot-combatentes',
-		name: 'Combatentes Transfer Edge',
+		name: 'Bordo de transbordo de Combatentes',
 		coordinates: [-25.9461, 32.5825],
 		corridorIds: ['av-mocambique', 'combatentes-spine', 'mao-tse-tung'],
 		pressureScore: 93,
-		primaryIssue: 'Transfer overflow and curb disorder',
-		cityImpact: 'High risk of central spillback into Baixa and midtown access.'
+		primaryIssue: 'Excesso de transbordo e desordem na berma',
+		cityImpact: 'Risco elevado de propagacao para a Baixa e para os acessos intermédios.'
 	},
 	{
 		id: 'hotspot-machava',
-		name: 'Machava Access Pocket',
+		name: 'Bolsa de acesso de Machava',
 		coordinates: [-25.9245, 32.5145],
 		corridorIds: ['n4-matola'],
 		pressureScore: 78,
-		primaryIssue: 'Freight loading conflicts with commuter movement',
-		cityImpact: 'Affects Matola inflow reliability and commercial dispatch timing.'
+		primaryIssue: 'A carga de mercadorias entra em conflito com o movimento pendular',
+		cityImpact: 'Afeta a fiabilidade do fluxo vindo da Matola e o timing do despacho comercial.'
 	},
 	{
 		id: 'hotspot-baixa',
-		name: 'Baixa Curb Pressure',
+		name: 'Pressao de berma na Baixa',
 		coordinates: [-25.9668, 32.5743],
 		corridorIds: ['combatentes-spine', 'vinte-quatro-julho'],
 		pressureScore: 74,
-		primaryIssue: 'Stop drift and handoff friction',
-		cityImpact: 'Reduces predictability for downtown access and short commercial runs.'
+		primaryIssue: 'Deslocacao de paragens e friccao no handoff',
+		cityImpact: 'Reduz a previsibilidade do acesso ao centro e de percursos comerciais curtos.'
 	},
 	{
 		id: 'hotspot-museu',
-		name: 'Museu Interchange',
+		name: 'Interface do Museu',
 		coordinates: [-25.9642, 32.5959],
 		corridorIds: ['vinte-quatro-julho', 'marginal', 'mao-tse-tung', 'julius-nyerere'],
 		pressureScore: 69,
-		primaryIssue: 'Transfer surge across civic and coastal movement',
-		cityImpact: 'Shapes the resilience of the east-side network.'
+		primaryIssue: 'Pico de transbordos entre movimentos civicos e costeiros',
+		cityImpact: 'Molda a resiliencia da rede do lado este.'
 	}
 ];
 
 const CONSUMER_SCENARIOS: CommuterScenario[] = [
 	{
 		id: 'scenario-zimpeto-baixa',
-		persona: 'Office commuter',
-		title: 'Zimpeto to Baixa weekday commute',
+		persona: 'Profissional de escritorio',
+		title: 'Deslocacao de dia util do Zimpeto para a Baixa',
 		origin: 'Zimpeto',
 		destination: 'Baixa',
-		recurringNeed: 'Arrive before 08:00 without long transfer uncertainty.',
-		recommendedDeparture: 'Leave between 06:10 and 06:35.',
+		recurringNeed: 'Chegar antes das 08:00 sem grande incerteza no transbordo.',
+		recommendedDeparture: 'Sair entre as 06:10 e as 06:35.',
 		options: [
 			{
 				id: 'zimpeto-direct',
-				title: 'Direct chapa into Baixa',
+				title: 'Chapa direto para a Baixa',
 				modeMix: 'Chapa 005',
 				departureWindow: '06:10-06:35',
 				estimatedTravelMinutes: 48,
@@ -741,36 +741,36 @@ const CONSUMER_SCENARIOS: CommuterScenario[] = [
 				safety: 66,
 				costMzn: 25,
 				corridorIds: ['av-mocambique', 'combatentes-spine'],
-				recommendationLabel: 'Best overall',
-				summary: 'Fastest early option before Combatentes overflow peaks.'
+				recommendationLabel: 'Melhor no geral',
+				summary: 'Opcao mais rapida quando se sai cedo, antes do pico de excesso em Combatentes.'
 			},
 			{
 				id: 'zimpeto-relief',
-				title: 'Transfer via Museu relief',
-				modeMix: 'Chapa 020 + short transfer',
+				title: 'Transbordo por via de alivio do Museu',
+				modeMix: 'Chapa 020 + transbordo curto',
 				departureWindow: '06:35-07:00',
 				estimatedTravelMinutes: 56,
 				reliability: 71,
 				safety: 72,
 				costMzn: 30,
 				corridorIds: ['av-mocambique', 'mao-tse-tung', 'vinte-quatro-julho'],
-				recommendationLabel: 'Safer fallback',
-				summary: 'Slightly longer, but less exposed to curb disorder in Baixa.'
+				recommendationLabel: 'Alternativa mais segura',
+				summary: 'Um pouco mais longa, mas menos exposta a desordem de berma na Baixa.'
 			}
 		]
 	},
 	{
 		id: 'scenario-matola-shift',
-		persona: 'Shift worker',
-		title: 'Matola to central shift handoff',
+		persona: 'Trabalhador por turnos',
+		title: 'Ligacao de turno da Matola ao centro',
 		origin: 'Matola Gare',
 		destination: 'Baixa / Museu',
-		recurringNeed: 'Make early shift change with stable arrival timing.',
-		recommendedDeparture: 'Leave before 05:55 when possible.',
+		recurringNeed: 'Cumprir a mudanca de turno cedo com hora de chegada estavel.',
+		recommendedDeparture: 'Sair antes das 05:55 sempre que possivel.',
 		options: [
 			{
 				id: 'matola-direct',
-				title: 'Direct Matola corridor run',
+				title: 'Percurso direto pelo corredor da Matola',
 				modeMix: 'Chapa 015',
 				departureWindow: '05:35-05:55',
 				estimatedTravelMinutes: 44,
@@ -778,12 +778,12 @@ const CONSUMER_SCENARIOS: CommuterScenario[] = [
 				safety: 65,
 				costMzn: 25,
 				corridorIds: ['n4-matola', 'combatentes-spine'],
-				recommendationLabel: 'Fastest if early',
-				summary: 'Good before warehouse and commuter loading cycles overlap.'
+				recommendationLabel: 'Mais rapido se cedo',
+				summary: 'Bom antes de coincidirem os ciclos de carga dos armazens e de embarque pendular.'
 			},
 			{
 				id: 'matola-bus',
-				title: 'Express municipal fallback',
+				title: 'Alternativa municipal expresso',
 				modeMix: 'TPM-Matola',
 				departureWindow: '06:00-06:25',
 				estimatedTravelMinutes: 49,
@@ -791,23 +791,23 @@ const CONSUMER_SCENARIOS: CommuterScenario[] = [
 				safety: 73,
 				costMzn: 30,
 				corridorIds: ['n4-matola', 'vinte-quatro-julho'],
-				recommendationLabel: 'Most stable',
-				summary: 'More dependable when Machava loading pressure is rising.'
+				recommendationLabel: 'Mais estavel',
+				summary: 'Mais fiavel quando a pressao de carga em Machava esta a subir.'
 			}
 		]
 	},
 	{
 		id: 'scenario-costa-museu',
-		persona: 'Student commuter',
-		title: 'Costa do Sol to Museu campus trip',
+		persona: 'Estudante pendular',
+		title: 'Deslocacao da Costa do Sol para o campus do Museu',
 		origin: 'Costa do Sol',
 		destination: 'Museu',
-		recurringNeed: 'Trade off speed, safety, and predictable arrival for morning classes.',
-		recommendedDeparture: 'Leave between 06:45 and 07:10.',
+		recurringNeed: 'Equilibrar rapidez, seguranca e previsibilidade de chegada para as aulas da manha.',
+		recommendedDeparture: 'Sair entre as 06:45 e as 07:10.',
 		options: [
 			{
 				id: 'costa-julius',
-				title: 'Steady inland route',
+				title: 'Rota interior estavel',
 				modeMix: 'TPM-Costa via Julius Nyerere',
 				departureWindow: '06:45-07:10',
 				estimatedTravelMinutes: 29,
@@ -815,12 +815,12 @@ const CONSUMER_SCENARIOS: CommuterScenario[] = [
 				safety: 81,
 				costMzn: 30,
 				corridorIds: ['julius-nyerere'],
-				recommendationLabel: 'Most predictable',
-				summary: 'Best option when coastal conditions are unstable.'
+				recommendationLabel: 'Mais previsivel',
+				summary: 'Melhor opcao quando as condicoes costeiras estao instaveis.'
 			},
 			{
 				id: 'costa-marginal',
-				title: 'Fast coastal run',
+				title: 'Percurso costeiro rapido',
 				modeMix: 'TPM-Costa via Marginal',
 				departureWindow: '06:50-07:15',
 				estimatedTravelMinutes: 24,
@@ -828,8 +828,8 @@ const CONSUMER_SCENARIOS: CommuterScenario[] = [
 				safety: 73,
 				costMzn: 30,
 				corridorIds: ['marginal'],
-				recommendationLabel: 'Fastest when clear',
-				summary: 'Shorter trip, but more exposed to weather and event volatility.'
+				recommendationLabel: 'Mais rapido quando livre',
+				summary: 'Viagem mais curta, mas mais exposta a volatilidade meteorologica e de eventos.'
 			}
 		]
 	}
@@ -838,70 +838,70 @@ const CONSUMER_SCENARIOS: CommuterScenario[] = [
 const BUSINESS_OPERATIONS: FleetOperation[] = [
 	{
 		id: 'ops-last-mile',
-		name: 'Downtown last-mile dispatch',
-		sector: 'Retail and delivery',
+		name: 'Despacho de ultima milha no centro',
+		sector: 'Retalho e entregas',
 		vehicleCount: 22,
 		activeMissions: 64,
 		etaRisk: 71,
 		costExposureMzn: 78000,
 		corridorIds: ['n4-matola', 'combatentes-spine', 'vinte-quatro-julho'],
-		primaryGoal: 'Protect same-day delivery windows into Baixa and civic zones.',
-		status: 'Dispatch waves are being staggered around central curb pressure.'
+		primaryGoal: 'Proteger janelas de entrega no proprio dia para a Baixa e zonas civicas.',
+		status: 'As vagas de despacho estao a ser faseadas em funcao da pressao central de berma.'
 	},
 	{
 		id: 'ops-cash',
-		name: 'Cash-in-transit security runs',
-		sector: 'Security and high-value transport',
+		name: 'Operacoes de seguranca de transporte de valores',
+		sector: 'Seguranca e transporte de alto valor',
 		vehicleCount: 8,
 		activeMissions: 11,
 		etaRisk: 74,
 		costExposureMzn: 56000,
 		corridorIds: ['marginal', 'julius-nyerere', 'mao-tse-tung'],
-		primaryGoal: 'Maintain safe, timed movement for high-risk urban transfers.',
-		status: 'Route planners are biasing toward inland corridors while coastal drainage clears.'
+		primaryGoal: 'Manter deslocacoes seguras e temporizadas para transferencias urbanas de alto risco.',
+		status: 'O planeamento de rotas esta a privilegiar corredores interiores enquanto a drenagem costeira e resolvida.'
 	},
 	{
 		id: 'ops-field-service',
-		name: 'Field service technicians',
-		sector: 'Utilities and maintenance',
+		name: 'Tecnicos de servico no terreno',
+		sector: 'Servicos urbanos e manutencao',
 		vehicleCount: 14,
 		activeMissions: 29,
 		etaRisk: 43,
 		costExposureMzn: 28000,
 		corridorIds: ['av-mocambique', 'mao-tse-tung', 'julius-nyerere'],
-		primaryGoal: 'Keep crews moving across residential and civic service windows.',
-		status: 'Operations remain workable, but northbound morning buffers are being widened.'
+		primaryGoal: 'Manter equipas em movimento ao longo de janelas de servico residenciais e civicas.',
+		status: 'As operacoes continuam viaveis, mas as margens da manha no sentido norte-sul estao a ser alargadas.'
 	}
 ];
 
 const GOVERNMENT_WORKFLOWS: GovernmentWorkflow[] = [
 	{
 		id: 'workflow-combatentes',
-		title: 'Combatentes transfer management',
-		owner: 'Traffic police + municipal mobility team',
+		title: 'Gestao de transbordos em Combatentes',
+		owner: 'Policia de transito + equipa municipal de mobilidade',
 		responseWindow: '0-20 min',
-		objective: 'Reduce curb disorder before spillback reaches Baixa and midtown links.',
-		nextAction: 'Deploy curb marshaling and redirect selected flows toward Mao Tse Tung.',
+		objective: 'Reduzir a desordem na berma antes de o efeito se propagar para a Baixa e para as ligacoes intermédias.',
+		nextAction: 'Desdobrar gestao de berma e redirecionar fluxos selecionados para a Mao Tse Tung.',
 		corridorIds: ['av-mocambique', 'combatentes-spine', 'mao-tse-tung'],
 		incidentIds: ['combatentes-overflow']
 	},
 	{
 		id: 'workflow-marginal',
-		title: 'Marginal drainage response',
-		owner: 'Drainage and road operations',
+		title: 'Resposta de drenagem na Marginal',
+		owner: 'Operacoes de drenagem e via',
 		responseWindow: '20-45 min',
-		objective: 'Keep coastal access open while preserving a stable fallback on Julius Nyerere.',
-		nextAction: 'Clear the flood pocket and publish route guidance toward inland alternatives.',
+		objective: 'Manter o acesso costeiro aberto enquanto se preserva uma alternativa estavel na Julius Nyerere.',
+		nextAction: 'Eliminar a bolsa de inundacao e publicar orientacao para alternativas interiores.',
 		corridorIds: ['marginal', 'julius-nyerere'],
 		incidentIds: ['marginal-flood-pocket']
 	},
 	{
 		id: 'workflow-machava',
-		title: 'Machava mixed-use access control',
-		owner: 'Municipality + industrial stakeholders',
-		responseWindow: 'This week',
-		objective: 'Separate freight gate friction from commuter boarding demand.',
-		nextAction: 'Pilot timed loading windows and formalize the boarding edge.',
+		title: 'Controlo de acesso misto em Machava',
+		owner: 'Municipio + stakeholders industriais',
+		responseWindow: 'Esta semana',
+		objective: 'Separar a friccao nas portarias de carga da procura pendular de embarque.',
+		nextAction: 'Pilotar janelas horarias de carga e formalizar a zona de embarque.',
 		corridorIds: ['n4-matola'],
 		incidentIds: ['machava-loading-friction']
 	}
@@ -912,11 +912,11 @@ const RECOMMENDATIONS: Recommendation[] = [
 		id: 'rec-b2c-zimpeto-early',
 		audience: 'b2c',
 		priority: 'critical',
-		title: 'Advance Zimpeto departures by 20 minutes',
-		summary: 'Leaving before 06:40 avoids the sharpest transfer instability at Combatentes.',
-		trigger: 'Combatentes curbside overflow',
-		actionLabel: 'Leave earlier',
-		rationale: 'The direct commuter corridor is still viable, but only before transfer spillback becomes dominant.',
+		title: 'Antecipar as saidas do Zimpeto em 20 minutos',
+		summary: 'Sair antes das 06:40 evita a fase mais instavel dos transbordos em Combatentes.',
+		trigger: 'Excesso de embarque na berma em Combatentes',
+		actionLabel: 'Sair mais cedo',
+		rationale: 'O corredor pendular direto continua viavel, mas apenas antes de a propagacao dos transbordos se tornar dominante.',
 		corridorIds: ['av-mocambique', 'combatentes-spine'],
 		incidentIds: ['combatentes-overflow']
 	},
@@ -924,11 +924,11 @@ const RECOMMENDATIONS: Recommendation[] = [
 		id: 'rec-b2c-julius-fallback',
 		audience: 'b2c',
 		priority: 'high',
-		title: 'Prefer Julius Nyerere over the Marginal',
-		summary: 'The inland corridor is currently more reliable for east-side trips into Museu.',
-		trigger: 'Marginal flood pocket',
-		actionLabel: 'Use inland route',
-		rationale: 'The coastal edge remains open but is showing weather-sensitive instability.',
+		title: 'Preferir a Julius Nyerere a Marginal',
+		summary: 'O corredor interior esta neste momento mais fiavel para viagens da zona este para o Museu.',
+		trigger: 'Bolsa de inundacao na Marginal',
+		actionLabel: 'Usar rota interior',
+		rationale: 'A frente costeira continua aberta, mas esta a mostrar instabilidade sensivel ao tempo.',
 		corridorIds: ['julius-nyerere', 'marginal'],
 		incidentIds: ['marginal-flood-pocket']
 	},
@@ -936,11 +936,11 @@ const RECOMMENDATIONS: Recommendation[] = [
 		id: 'rec-b2c-matola-bus',
 		audience: 'b2c',
 		priority: 'moderate',
-		title: 'Use TPM-Matola after 06:00',
-		summary: 'When Machava loading builds, the municipal express becomes the steadier option.',
-		trigger: 'Machava access pressure',
-		actionLabel: 'Switch to TPM',
-		rationale: 'Bus service is less exposed to dynamic stop drift around industrial access.',
+		title: 'Usar TPM-Matola depois das 06:00',
+		summary: 'Quando a carga em Machava aumenta, o expresso municipal torna-se a opcao mais estavel.',
+		trigger: 'Pressao de acesso em Machava',
+		actionLabel: 'Mudar para a TPM',
+		rationale: 'O servico de autocarro esta menos exposto a deslocacao dinamica de paragens junto ao acesso industrial.',
 		corridorIds: ['n4-matola', 'vinte-quatro-julho'],
 		incidentIds: ['machava-loading-friction']
 	},
@@ -948,11 +948,11 @@ const RECOMMENDATIONS: Recommendation[] = [
 		id: 'rec-b2b-dispatch-buffer',
 		audience: 'b2b',
 		priority: 'critical',
-		title: 'Shift downtown dispatch waves before 06:30',
-		summary: 'Protect service levels before Combatentes and Baixa handoffs begin to cascade.',
-		trigger: 'Central transfer pressure',
-		actionLabel: 'Resequence dispatch',
-		rationale: 'Small downtown disruptions are now creating outsized ETA loss in the core.',
+		title: 'Antecipar vagas de despacho para o centro antes das 06:30',
+		summary: 'Protege os niveis de servico antes de os handoffs em Combatentes e na Baixa comecarem a propagar-se.',
+		trigger: 'Pressao central de transbordo',
+		actionLabel: 'Reordenar despacho',
+		rationale: 'Pequenas perturbacoes no centro estao agora a criar perdas de ETA desproporcionadas no nucleo urbano.',
 		corridorIds: ['n4-matola', 'combatentes-spine', 'vinte-quatro-julho'],
 		incidentIds: ['combatentes-overflow', 'baixa-curbside-drift']
 	},
@@ -960,11 +960,11 @@ const RECOMMENDATIONS: Recommendation[] = [
 		id: 'rec-b2b-avoid-marginal',
 		audience: 'b2b',
 		priority: 'high',
-		title: 'Pull high-value runs off the Marginal',
-		summary: 'Use Julius Nyerere or inland relief routes until drainage is stabilized.',
-		trigger: 'Localized flooding',
-		actionLabel: 'Reroute critical runs',
-		rationale: 'The flood pocket raises timing risk and increases operational exposure for sensitive missions.',
+		title: 'Retirar operacoes de alto valor da Marginal',
+		summary: 'Use a Julius Nyerere ou rotas interiores de alivio ate a drenagem estabilizar.',
+		trigger: 'Inundacao localizada',
+		actionLabel: 'Desviar operacoes criticas',
+		rationale: 'A bolsa de inundacao aumenta o risco temporal e a exposicao operacional de missoes sensiveis.',
 		corridorIds: ['marginal', 'julius-nyerere', 'mao-tse-tung'],
 		incidentIds: ['marginal-flood-pocket']
 	},
@@ -972,11 +972,11 @@ const RECOMMENDATIONS: Recommendation[] = [
 		id: 'rec-b2b-machava-window',
 		audience: 'b2b',
 		priority: 'moderate',
-		title: 'Separate warehouse access from commuter peaks',
-		summary: 'Gate activity around Machava is now the main driver of delay volatility on the Matola approach.',
-		trigger: 'Machava loading friction',
-		actionLabel: 'Stagger gate slots',
-		rationale: 'Timed access windows reduce queue overlap with public movement.',
+		title: 'Separar o acesso aos armazens dos picos pendulares',
+		summary: 'A atividade nas portarias em Machava e agora o principal fator de volatilidade dos atrasos no acesso da Matola.',
+		trigger: 'Friccao de carga em Machava',
+		actionLabel: 'Fasear janelas de portaria',
+		rationale: 'Janelas horarias de acesso reduzem a sobreposicao entre filas e movimento publico.',
 		corridorIds: ['n4-matola'],
 		incidentIds: ['machava-loading-friction']
 	},
@@ -984,11 +984,11 @@ const RECOMMENDATIONS: Recommendation[] = [
 		id: 'rec-b2g-curb-control',
 		audience: 'b2g',
 		priority: 'critical',
-		title: 'Deploy curb management at Combatentes now',
-		summary: 'This is the main intervention point before central access degrades further.',
-		trigger: 'Critical boarding overflow',
-		actionLabel: 'Dispatch field team',
-		rationale: 'The corridor cluster around Combatentes controls transfer discipline for multiple feeder routes.',
+		title: 'Desdobrar ja a gestao de berma em Combatentes',
+		summary: 'Este e o principal ponto de intervencao antes de o acesso central degradar ainda mais.',
+		trigger: 'Excesso critico de embarque',
+		actionLabel: 'Enviar equipa de terreno',
+		rationale: 'O conjunto de corredores em torno de Combatentes controla a disciplina de transbordo para varios corredores alimentadores.',
 		corridorIds: ['av-mocambique', 'combatentes-spine', 'mao-tse-tung'],
 		incidentIds: ['combatentes-overflow']
 	},
@@ -996,11 +996,11 @@ const RECOMMENDATIONS: Recommendation[] = [
 		id: 'rec-b2g-drainage',
 		audience: 'b2g',
 		priority: 'high',
-		title: 'Stage drainage and traffic teams on the Marginal',
-		summary: 'A localized flood pocket is threatening a corridor that acts as a coastal fallback.',
-		trigger: 'Drainage issue',
-		actionLabel: 'Open response playbook',
-		rationale: 'Fast remediation preserves both shoreline access and network resilience.',
+		title: 'Preposicionar equipas de drenagem e transito na Marginal',
+		summary: 'Uma bolsa localizada de inundacao esta a ameacar um corredor que funciona como alternativa costeira.',
+		trigger: 'Problema de drenagem',
+		actionLabel: 'Ativar resposta',
+		rationale: 'Uma remediacao rapida preserva tanto o acesso a orla como a resiliencia da rede.',
 		corridorIds: ['marginal', 'julius-nyerere'],
 		incidentIds: ['marginal-flood-pocket']
 	},
@@ -1008,11 +1008,11 @@ const RECOMMENDATIONS: Recommendation[] = [
 		id: 'rec-b2g-machava-formalize',
 		audience: 'b2g',
 		priority: 'moderate',
-		title: 'Formalize the Machava boarding edge',
-		summary: 'Mixed freight and commuter pressure is recurring often enough to justify a structured intervention.',
-		trigger: 'Repeated access conflicts',
-		actionLabel: 'Launch pilot',
-		rationale: 'Operational separation here improves both industrial flow and commuter predictability.',
+		title: 'Formalizar a zona de embarque em Machava',
+		summary: 'A pressao mista entre carga e procura pendular repete-se vezes suficientes para justificar uma intervencao estruturada.',
+		trigger: 'Conflitos de acesso repetidos',
+		actionLabel: 'Lancar piloto',
+		rationale: 'A separacao operacional aqui melhora tanto o fluxo industrial como a previsibilidade pendular.',
 		corridorIds: ['n4-matola'],
 		incidentIds: ['machava-loading-friction']
 	}
@@ -1037,17 +1037,17 @@ export const MOVA_MOCK_DATA: MovaMockData = {
 	},
 	government: {
 		snapshot: {
-			controlRoomStatus: 'Monitoring central transfer pressure and coastal drainage pockets.',
+			controlRoomStatus: 'A monitorizar a pressao central de transbordo e bolsas de drenagem na zona costeira.',
 			averageResponseMinutes: 18,
 			corridorsUnderWatch: 4,
 			openHotspots: 4,
-			planningFocus: 'Formalize high-friction stop edges before the next peak cycle.'
+			planningFocus: 'Formalizar zonas de paragem de alta friccao antes do proximo ciclo de pico.'
 		},
 		workflows: GOVERNMENT_WORKFLOWS,
 		infrastructurePriorities: [
-			'Combatentes curb discipline and safer boarding zones',
-			'Machava stop formalization linked to industrial access management',
-			'Museu interchange curb turnover and transfer signage'
+			'Disciplina de berma em Combatentes e zonas de embarque mais seguras',
+			'Formalizacao de paragens em Machava ligada a gestao do acesso industrial',
+			'Rotacao de berma e sinaletica de transbordo no interface do Museu'
 		]
 	},
 	intelligence: {
@@ -1283,24 +1283,24 @@ export function getAudienceKpis(
 
 		return [
 			{
-				label: 'Route options',
+				label: 'Opcoes de rota',
 				value: `${optionCount}`,
-				detail: 'Mocked commuter choices across core daily journeys'
+				detail: 'Escolhas pendulares representadas nas deslocacoes principais do dia a dia'
 			},
 			{
-				label: 'Transit lines',
+				label: 'Linhas de transporte',
 				value: `${data.transit.routes.length}`,
-				detail: 'Chapa and TPM services visible in the shared map'
+				detail: 'Servicos de chapa e TPM visiveis no mapa partilhado'
 			},
 			{
-				label: 'Live alerts',
+				label: 'Alertas ativos',
 				value: `${getVisibleIncidents(data, audience).length}`,
-				detail: 'Current disruptions that affect trip decisions'
+				detail: 'Perturbacoes atuais que afetam a decisao de viagem'
 			},
 			{
-				label: 'Avg reliability',
+				label: 'Fiabilidade media',
 				value: `${Math.round(avgReliability)}%`,
-				detail: 'Expected predictability across recommended journey options'
+				detail: 'Previsibilidade esperada nas opcoes de viagem recomendadas'
 			}
 		];
 	}
@@ -1317,24 +1317,24 @@ export function getAudienceKpis(
 
 		return [
 			{
-				label: 'Active missions',
+				label: 'Missoes ativas',
 				value: `${missionCount}`,
-				detail: 'Open business movements represented in the mock'
+				detail: 'Movimentos empresariais em curso representados no mock'
 			},
 			{
-				label: 'Fleet vehicles',
+				label: 'Veiculos de frota',
 				value: `${vehicleCount}`,
-				detail: 'Vehicles exposed to corridor pressure and timing risk'
+				detail: 'Veiculos expostos a pressao de corredor e risco temporal'
 			},
 			{
-				label: 'At-risk ops',
+				label: 'Operacoes em risco',
 				value: `${atRiskCount}`,
-				detail: 'Operations with ETA risk above the current threshold'
+				detail: 'Operacoes com risco de ETA acima do limiar atual'
 			},
 			{
-				label: 'Cost exposure',
+				label: 'Exposicao a custo',
 				value: formatCurrencyCompact(costExposure),
-				detail: 'Estimated operating margin exposed to current network state'
+				detail: 'Margem operacional estimada exposta ao estado atual da rede'
 			}
 		];
 	}
@@ -1342,24 +1342,24 @@ export function getAudienceKpis(
 	const hotspotCount = getHotspotsForAudience(data, audience).length;
 	return [
 		{
-			label: 'Hotspots',
+			label: 'Pontos criticos',
 			value: `${hotspotCount}`,
-			detail: 'Pressure clusters currently under watch'
+			detail: 'Clusters de pressao atualmente sob vigilancia'
 		},
 		{
-			label: 'Response time',
+			label: 'Tempo de resposta',
 			value: `${data.government.snapshot.averageResponseMinutes} min`,
-			detail: 'Average operational response time in the mock city state'
+			detail: 'Tempo medio de resposta operacional no estado atual do mock'
 		},
 		{
-			label: 'Corridors watched',
+			label: 'Corredores vigiados',
 			value: `${data.government.snapshot.corridorsUnderWatch}`,
-			detail: 'Segments currently flagged for active monitoring'
+			detail: 'Segmentos atualmente sinalizados para monitorizacao ativa'
 		},
 		{
-			label: 'Priority actions',
+			label: 'Acoes prioritarias',
 			value: `${data.government.workflows.length}`,
-			detail: 'Immediate coordination or planning workflows available'
+			detail: 'Fluxos imediatos de coordenacao ou planeamento disponiveis'
 		}
 	];
 }
@@ -1378,16 +1378,16 @@ export function getNetworkSignalMix(
 }
 
 export function getAudienceLabel(audience: Audience): string {
-	if (audience === 'b2c') return 'Citizen';
-	if (audience === 'b2b') return 'Business';
-	return 'Government';
+	if (audience === 'b2c') return 'Cidadao';
+	if (audience === 'b2b') return 'Empresa';
+	return 'Governo';
 }
 
 export function getUrgencyLabel(urgency: Urgency): string {
-	if (urgency === 'critical') return 'Critical';
-	if (urgency === 'high') return 'High';
-	if (urgency === 'moderate') return 'Moderate';
-	return 'Low';
+	if (urgency === 'critical') return 'Critica';
+	if (urgency === 'high') return 'Alta';
+	if (urgency === 'moderate') return 'Moderada';
+	return 'Baixa';
 }
 
 export function getCorridorStateLabel(
@@ -1395,48 +1395,48 @@ export function getCorridorStateLabel(
 	data: MovaMockData = MOVA_MOCK_DATA
 ): string {
 	const score = getCorridorPressureScore(corridor, data);
-	return `${getUrgencyLabel(getCorridorUrgency(corridor, data))} pressure · ${score}/100`;
+	return `Pressao ${getUrgencyLabel(getCorridorUrgency(corridor, data)).toLowerCase()} · ${score}/100`;
 }
 
 export function getCorridorDetailLabel(corridor: MobilityCorridor): string {
-	return `${corridor.metrics.travelTimeMinutes} min typical trip · ${corridor.metrics.liveVehicles} live probes · ${getIncidentsForCorridor(corridor).length} incidents`;
+	return `${corridor.metrics.travelTimeMinutes} min de viagem tipica · ${corridor.metrics.liveVehicles} sondas ativas · ${getIncidentsForCorridor(corridor).length} incidentes`;
 }
 
 export function getCorridorSignalLabel(corridor: MobilityCorridor): string {
-	return `${corridor.signalMix.automated} automated · ${corridor.signalMix.crowdsourced} crowd · ${corridor.signalMix.operator} operator`;
+	return `${corridor.signalMix.automated} automaticas · ${corridor.signalMix.crowdsourced} da comunidade · ${corridor.signalMix.operator} operacionais`;
 }
 
 export function getConfidenceLabel(corridor: MobilityCorridor): string {
-	return `${corridor.dataQuality.confidence}% confidence · ${corridor.dataQuality.freshnessMinutes} min freshness`;
+	return `${corridor.dataQuality.confidence}% de confianca · atualizacao ha ${corridor.dataQuality.freshnessMinutes} min`;
 }
 
 export function getStopStatusLabel(status: StopStatus): string {
-	if (status === 'interchange') return 'Interchange';
-	if (status === 'dynamic') return 'Dynamic stop';
-	return 'Confirmed stop';
+	if (status === 'interchange') return 'Interface';
+	if (status === 'dynamic') return 'Paragem dinamica';
+	return 'Paragem confirmada';
 }
 
 export function getIncidentSeverityLabel(severity: IncidentSeverity): string {
-	if (severity === 'critical') return 'Critical incident';
-	if (severity === 'disruption') return 'Disruption';
-	return 'Advisory';
+	if (severity === 'critical') return 'Incidente critico';
+	if (severity === 'disruption') return 'Perturbacao';
+	return 'Aviso';
 }
 
 export function getIncidentCategoryLabel(category: IncidentCategory): string {
-	if (category === 'boarding') return 'Boarding pressure';
-	if (category === 'flooding') return 'Flooding';
-	if (category === 'safety') return 'Safety';
-	if (category === 'access') return 'Access conflict';
-	return 'Congestion';
+	if (category === 'boarding') return 'Pressao de embarque';
+	if (category === 'flooding') return 'Inundacao';
+	if (category === 'safety') return 'Seguranca';
+	if (category === 'access') return 'Conflito de acesso';
+	return 'Congestionamento';
 }
 
 export function getSignalSourceLabel(source: SignalSource): string {
-	if (source === 'crowdsourced') return 'Crowd signal';
-	if (source === 'operator') return 'Operator verification';
-	return 'Automated probe';
+	if (source === 'crowdsourced') return 'Sinal da comunidade';
+	if (source === 'operator') return 'Verificacao operacional';
+	return 'Sonda automatica';
 }
 
 export function getTransitModeLabel(mode: TransitMode): string {
-	if (mode === 'bus') return 'TPM bus';
+	if (mode === 'bus') return 'Autocarro TPM';
 	return 'Chapa';
 }
