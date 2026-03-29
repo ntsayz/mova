@@ -2,37 +2,51 @@
 	import NetworkInsightPanel from '$lib/components/NetworkInsightPanel.svelte';
 	import TransitMapCanvas from '$lib/components/TransitMapCanvas.svelte';
 	import {
-		MAPUTO_INCIDENTS,
-		MAPUTO_PLATFORM_MODEL,
-		MAPUTO_SEGMENTS,
-		MAPUTO_STOPS
+		MOVA_MOCK_DATA,
+		getDashboardForAudience,
+		getVisibleCorridors
 	} from '$lib/data/maputo-network';
-	import type { SegmentGeometryMap } from '$lib/types';
+	import type { Audience, SegmentGeometryMap } from '$lib/types';
 
 	interface Props {
 		routeGeometries: SegmentGeometryMap;
 	}
 
+	const initialAudience: Audience = 'b2c';
+
 	let { routeGeometries }: Props = $props();
-	let selectedId = $state<string | null>(null);
+	let selectedAudience = $state<Audience>(initialAudience);
+	let selectedId = $state<string | null>(
+		getDashboardForAudience(MOVA_MOCK_DATA, initialAudience).defaultCorridorId
+	);
+	let previousAudience: Audience = initialAudience;
+
+	const visibleCorridors = $derived.by(() => getVisibleCorridors(MOVA_MOCK_DATA, selectedAudience));
+
+	$effect(() => {
+		const visibleIds = new Set(visibleCorridors.map((corridor) => corridor.id));
+
+		if (selectedAudience !== previousAudience) {
+			previousAudience = selectedAudience;
+			selectedId = getDashboardForAudience(MOVA_MOCK_DATA, selectedAudience).defaultCorridorId;
+			return;
+		}
+
+		if (selectedId && !visibleIds.has(selectedId)) {
+			selectedId = visibleCorridors[0]?.id ?? null;
+		}
+	});
 </script>
 
 <div class="workspace">
 	<TransitMapCanvas
+		bind:selectedAudience
 		bind:selectedId
 		{routeGeometries}
-		segments={MAPUTO_SEGMENTS}
-		stops={MAPUTO_STOPS}
-		incidents={MAPUTO_INCIDENTS}
+		data={MOVA_MOCK_DATA}
 	/>
 
-	<NetworkInsightPanel
-		bind:selectedId
-		platformModel={MAPUTO_PLATFORM_MODEL}
-		segments={MAPUTO_SEGMENTS}
-		stops={MAPUTO_STOPS}
-		incidents={MAPUTO_INCIDENTS}
-	/>
+	<NetworkInsightPanel bind:selectedAudience bind:selectedId data={MOVA_MOCK_DATA} />
 </div>
 
 <style>
