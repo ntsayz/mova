@@ -91,7 +91,7 @@
 		<section class="card hero-card">
 			<div class="section-header">
 				<div>
-					<p class="eyebrow">Shared Mobility Layer</p>
+					<p class="eyebrow">Camada de Mobilidade Partilhada</p>
 					<h1>{data.platform.name}</h1>
 				</div>
 				<span class="badge">{data.platform.city}</span>
@@ -128,8 +128,8 @@
 		<section class="card source-card">
 			<div class="section-header">
 				<div>
-					<p class="eyebrow">Trust And Signals</p>
-					<h2>Why this mock feels like one product</h2>
+					<p class="eyebrow">Confiança e Sinais</p>
+					<h2>Porque os dados refletem a realidade</h2>
 				</div>
 				<span class="badge">{data.platform.liveWindowLabel}</span>
 			</div>
@@ -164,8 +164,8 @@
 		<section class="card recommendation-card">
 			<div class="section-header">
 				<div>
-					<p class="eyebrow">Audience Recommendations</p>
-					<h2>{dashboard.label} actions from the shared city state</h2>
+					<p class="eyebrow">Recomendações</p>
+					<h2>Ações para {dashboard.label} com base no estado da cidade</h2>
 				</div>
 				<span class="badge">{recommendations.length} active</span>
 			</div>
@@ -191,11 +191,11 @@
 		<section class="card route-list-card">
 			<div class="section-header">
 				<div>
-					<p class="eyebrow">Corridor Queue</p>
-					<h2>Shared network, scoped emphasis</h2>
+					<p class="eyebrow">Fila de Corredores</p>
+					<h2>Rede partilhada, foco por audiência</h2>
 				</div>
 				<button type="button" class="ghost-button" onclick={() => (selectedId = null)}>
-					Reset focus
+					Limpar foco
 				</button>
 			</div>
 
@@ -229,8 +229,8 @@
 		<section class="card strategy-card">
 			<div class="section-header">
 				<div>
-					<p class="eyebrow">{dashboard.label} Scope</p>
-					<h2>{selectedCorridor ? 'Scope impact on the selected corridor' : 'Scope-ready product surfaces'}</h2>
+					<p class="eyebrow">Âmbito {dashboard.label}</p>
+					<h2>{selectedCorridor ? 'Impacto no corredor selecionado' : 'Superfícies de produto prontas'}</h2>
 				</div>
 				<span class="badge">{dashboard.label}</span>
 			</div>
@@ -450,14 +450,17 @@
 	.overlay-shell {
 		pointer-events: none;
 		position: absolute;
-		inset: 0;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		width: min(420px, 38vw);
 		display: grid;
-		grid-template-columns: minmax(320px, 390px) minmax(340px, 440px);
-		justify-content: space-between;
-		align-items: start;
-		gap: 20px;
-		padding: 20px;
-		overflow: auto;
+		grid-template-columns: 1fr;
+		align-content: start;
+		gap: 14px;
+		padding: 16px;
+		overflow-y: auto;
+		overflow-x: hidden;
 	}
 
 	.overview-stack,
@@ -469,12 +472,11 @@
 	.card {
 		pointer-events: auto;
 		border: 1px solid rgba(17, 34, 52, 0.1);
-		border-radius: 28px;
-		box-shadow: 0 22px 60px rgba(19, 32, 43, 0.16);
-		background: rgba(247, 242, 234, 0.9);
-		backdrop-filter: blur(16px);
-		padding: 20px;
-		animation: card-enter 360ms ease both;
+		border-radius: 22px;
+		box-shadow: 0 16px 40px rgba(19, 32, 43, 0.14);
+		background: rgba(247, 242, 234, 0.96);
+		padding: 16px;
+		animation: card-enter 280ms ease both;
 	}
 
 	.hero-card {
@@ -501,10 +503,10 @@
 	}
 
 	h1 {
-		margin-top: 10px;
-		font-size: clamp(1.8rem, 3vw, 2.5rem);
-		line-height: 1.02;
-		letter-spacing: -0.04em;
+		margin-top: 8px;
+		font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+		line-height: 1.08;
+		letter-spacing: -0.03em;
 		color: #112234;
 	}
 
@@ -593,10 +595,9 @@
 	}
 
 	.role-switcher {
-		margin-top: 18px;
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 10px;
+		margin-top: 12px;
+		display: flex;
+		gap: 6px;
 	}
 
 	.role-button,
@@ -608,40 +609,41 @@
 	}
 
 	.role-button {
-		display: grid;
-		gap: 4px;
-		border-radius: 18px;
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		border-radius: 999px;
 		background: rgba(255, 255, 255, 0.56);
-		padding: 12px;
+		padding: 7px 14px;
 		text-align: left;
+		font-size: 0.82rem;
+		font-weight: 600;
 		color: #1f3042;
 		transition:
-			transform 180ms ease,
 			background 180ms ease,
 			box-shadow 180ms ease;
 	}
 
 	.role-button small {
-		font-size: 0.76rem;
+		font-size: 0.7rem;
 		color: #687687;
 	}
 
 	.role-button.selected-role {
 		background: #17324c;
-		box-shadow: 0 14px 30px rgba(17, 34, 52, 0.18);
+		box-shadow: 0 6px 18px rgba(17, 34, 52, 0.2);
 		color: #f7f2ea;
-		transform: translateY(-1px);
 	}
 
 	.role-button.selected-role small {
-		color: rgba(247, 242, 234, 0.8);
+		color: rgba(247, 242, 234, 0.7);
 	}
 
 	.stat-grid {
-		margin-top: 18px;
+		margin-top: 12px;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 12px;
+		gap: 8px;
 	}
 
 	.stat-grid article,
@@ -654,7 +656,7 @@
 	.stat-grid span,
 	.metric-row strong {
 		display: block;
-		font-size: 1.5rem;
+		font-size: 1.3rem;
 		font-weight: 700;
 		letter-spacing: -0.04em;
 		color: #112234;
@@ -776,29 +778,16 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
-	@media (max-width: 1100px) {
+	@media (max-width: 900px) {
 		.overlay-shell {
-			grid-template-columns: 1fr;
-			justify-content: stretch;
-		}
-	}
-
-	@media (max-width: 720px) {
-		.overlay-shell {
-			padding: 14px;
-			gap: 14px;
+			width: min(360px, 50vw);
+			padding: 12px;
+			gap: 10px;
 		}
 
-		.role-switcher,
-		.stat-grid,
-		.metric-row,
 		.scope-grid,
 		.list-grid {
 			grid-template-columns: 1fr;
-		}
-
-		.ghost-button {
-			display: none;
 		}
 	}
 
